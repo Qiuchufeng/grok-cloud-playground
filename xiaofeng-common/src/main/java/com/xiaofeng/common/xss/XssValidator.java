@@ -1,0 +1,31 @@
+package com.xiaofeng.common.xss;
+
+import com.xiaofeng.common.utils.StringUtils;
+import com.xiaofeng.common.utils.html.EscapeUtil;
+import javax.validation.ConstraintValidator;
+import javax.validation.ConstraintValidatorContext;
+
+/**
+ * 自定义xss校验注解实现
+ * 
+ * @author xiaofeng
+ */
+public class XssValidator implements ConstraintValidator<Xss, String>
+{
+    @Override
+    public boolean isValid(String value, ConstraintValidatorContext constraintValidatorContext)
+    {
+        if (StringUtils.isBlank(value))
+        {
+            return true;
+        }
+        return !containsHtml(value);
+    }
+
+    public static boolean containsHtml(String value)
+    {
+        // 如果清洗后和原文不一致，说明包含危险内容
+        String cleaned = EscapeUtil.clean(value);
+        return !cleaned.equals(value);
+    }
+}
