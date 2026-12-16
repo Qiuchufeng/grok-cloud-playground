@@ -218,6 +218,24 @@ public class SysUserServiceImpl implements ISysUserService
     }
 
     /**
+     * 校验工号是否唯一
+     *
+     * @param user 用户信息
+     * @return 结果
+     */
+    @Override
+    public boolean checkEmployeeNoUnique(SysUser user)
+    {
+        Long userId = StringUtils.isNull(user.getUserId()) ? -1L : user.getUserId();
+        SysUser info = userMapper.checkEmployeeNoUnique(user.getEmployeeNo());
+        if (StringUtils.isNotNull(info) && info.getUserId().longValue() != userId.longValue())
+        {
+            return UserConstants.NOT_UNIQUE;
+        }
+        return UserConstants.UNIQUE;
+    }
+
+    /**
      * 校验用户是否允许操作
      * 
      * @param user 用户信息
@@ -261,6 +279,14 @@ public class SysUserServiceImpl implements ISysUserService
     @Transactional
     public int insertUser(SysUser user)
     {
+        if (StringUtils.isEmpty(user.getEmployeeNo()))
+        {
+            user.setEmployeeNo(null);
+        }
+        else
+        {
+            user.setEmployeeNo(StringUtils.trim(user.getEmployeeNo()));
+        }
         // 新增用户信息
         int rows = userMapper.insertUser(user);
         // 新增用户岗位关联
@@ -292,6 +318,14 @@ public class SysUserServiceImpl implements ISysUserService
     @Transactional
     public int updateUser(SysUser user)
     {
+        if (StringUtils.isEmpty(user.getEmployeeNo()))
+        {
+            user.setEmployeeNo("");
+        }
+        else
+        {
+            user.setEmployeeNo(StringUtils.trim(user.getEmployeeNo()));
+        }
         Long userId = user.getUserId();
         // 删除用户与角色关联
         userRoleMapper.deleteUserRoleByUserId(userId);
@@ -511,8 +545,24 @@ public class SysUserServiceImpl implements ISysUserService
         {
             try
             {
+                if (StringUtils.isNotEmpty(user.getEmployeeNo()))
+                {
+                    user.setEmployeeNo(StringUtils.trim(user.getEmployeeNo()));
+                }
+                else
+                {
+                    user.setEmployeeNo(null);
+                }
                 // 验证是否存在这个用户
                 SysUser u = userMapper.selectUserByUserName(user.getUserName());
+                if (StringUtils.isNotEmpty(user.getEmployeeNo()))
+                {
+                    SysUser existNo = userMapper.checkEmployeeNoUnique(user.getEmployeeNo());
+                    if (StringUtils.isNotNull(existNo) && (StringUtils.isNull(u) || existNo.getUserId().longValue() != u.getUserId().longValue()))
+                    {
+                        throw new ServiceException("工号已存在");
+                    }
+                }
                 if (StringUtils.isNull(u))
                 {
                     BeanValidators.validateWithException(validator, user);

@@ -60,14 +60,16 @@ create table sys_user (
   update_by         varchar(64)     default ''                 comment '更新者',
   update_time       datetime                                   comment '更新时间',
   remark            varchar(500)    default null               comment '备注',
-  primary key (user_id)
+  employee_no       varchar(30)     default null               comment '工号',
+  primary key (user_id),
+  unique key uk_sys_user_employee_no (employee_no)
 ) engine=innodb auto_increment=100 comment = '用户信息表';
 
 -- ----------------------------
 -- 初始化-用户信息表数据
 -- ----------------------------
-insert into sys_user values(1,  103, 'admin', '小峰', '00', 'xiaofeng@163.com', '15888888888', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', sysdate(), sysdate(), 'admin', sysdate(), '', null, '管理员');
-insert into sys_user values(2,  105, 'xiaofeng',    '小峰', '00', 'xiaofeng@qq.com',  '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', sysdate(), sysdate(), 'admin', sysdate(), '', null, '测试员');
+insert into sys_user values(1,  103, 'admin', '小峰', '00', 'xiaofeng@163.com', '15888888888', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', sysdate(), sysdate(), 'admin', sysdate(), '', null, '管理员', 'E000012345');
+insert into sys_user values(2,  105, 'xiaofeng',    '小峰', '00', 'xiaofeng@qq.com',  '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', sysdate(), sysdate(), 'admin', sysdate(), '', null, '测试员', 'E000012346');
 
 
 -- ----------------------------
@@ -163,6 +165,7 @@ insert into sys_menu values('1', '系统管理', '0', '1', 'system',           n
 insert into sys_menu values('2', '系统监控', '0', '2', 'monitor',          null, '', '', 1, 0, 'M', '0', '0', '', 'monitor',  'admin', sysdate(), '', null, '系统监控目录');
 insert into sys_menu values('3', '系统工具', '0', '3', 'tool',             null, '', '', 1, 0, 'M', '0', '0', '', 'tool',     'admin', sysdate(), '', null, '系统工具目录');
 insert into sys_menu values('4', '小峰官网', '0', '4', 'http://xiaofeng.vip', null, '', '', 0, 0, 'M', '0', '0', '', 'guide',    'admin', sysdate(), '', null, '小峰官网地址');
+insert into sys_menu values('5', 'Master', '0', '5', 'master',             null, '', '', 1, 0, 'M', '0', '0', '', 'peoples',  'admin', sysdate(), '', null, 'Master目录');
 -- 二级菜单
 insert into sys_menu values('100',  '用户管理', '1',   '1', 'user',       'system/user/index',        '', '', 1, 0, 'C', '0', '0', 'system:user:list',        'user',          'admin', sysdate(), '', null, '用户管理菜单');
 insert into sys_menu values('101',  '角色管理', '1',   '2', 'role',       'system/role/index',        '', '', 1, 0, 'C', '0', '0', 'system:role:list',        'peoples',       'admin', sysdate(), '', null, '角色管理菜单');
@@ -182,6 +185,7 @@ insert into sys_menu values('114',  '缓存列表', '2',   '6', 'cacheList',  'm
 insert into sys_menu values('115',  '表单构建', '3',   '1', 'build',      'tool/build/index',         '', '', 1, 0, 'C', '0', '0', 'tool:build:list',         'build',         'admin', sysdate(), '', null, '表单构建菜单');
 insert into sys_menu values('116',  '代码生成', '3',   '2', 'gen',        'tool/gen/index',           '', '', 1, 0, 'C', '0', '0', 'tool:gen:list',           'code',          'admin', sysdate(), '', null, '代码生成菜单');
 insert into sys_menu values('117',  '系统接口', '3',   '3', 'swagger',    'tool/swagger/index',       '', '', 1, 0, 'C', '0', '0', 'tool:swagger:list',       'swagger',       'admin', sysdate(), '', null, '系统接口菜单');
+insert into sys_menu values('118',  '黑名单管理', '5', '1', 'blacklist',  'master/blacklist/index',   '', '', 1, 0, 'C', '0', '0', 'master:blacklist:list',   'user',          'admin', sysdate(), '', null, '黑名单管理菜单');
 -- 三级菜单
 insert into sys_menu values('500',  '操作日志', '108', '1', 'operlog',    'monitor/operlog/index',    '', '', 1, 0, 'C', '0', '0', 'monitor:operlog:list',    'form',          'admin', sysdate(), '', null, '操作日志菜单');
 insert into sys_menu values('501',  '登录日志', '108', '2', 'logininfor', 'monitor/logininfor/index', '', '', 1, 0, 'C', '0', '0', 'monitor:logininfor:list', 'logininfor',    'admin', sysdate(), '', null, '登录日志菜单');
@@ -259,6 +263,11 @@ insert into sys_menu values('1057', '生成删除', '116', '3', '#', '', '', '',
 insert into sys_menu values('1058', '导入代码', '116', '4', '#', '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:import',            '#', 'admin', sysdate(), '', null, '');
 insert into sys_menu values('1059', '预览代码', '116', '5', '#', '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:preview',           '#', 'admin', sysdate(), '', null, '');
 insert into sys_menu values('1060', '生成代码', '116', '6', '#', '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:code',              '#', 'admin', sysdate(), '', null, '');
+-- 黑名单管理按钮
+insert into sys_menu values('1061', '黑名单查询', '118', '1', '', '', '', '', 1, 0, 'F', '0', '0', 'master:blacklist:query',    '#', 'admin', sysdate(), '', null, '');
+insert into sys_menu values('1062', '黑名单新增', '118', '2', '', '', '', '', 1, 0, 'F', '0', '0', 'master:blacklist:add',      '#', 'admin', sysdate(), '', null, '');
+insert into sys_menu values('1063', '黑名单删除', '118', '3', '', '', '', '', 1, 0, 'F', '0', '0', 'master:blacklist:remove',   '#', 'admin', sysdate(), '', null, '');
+insert into sys_menu values('1064', '黑名单导出', '118', '4', '', '', '', '', 1, 0, 'F', '0', '0', 'master:blacklist:export',   '#', 'admin', sysdate(), '', null, '');
 
 
 -- ----------------------------
@@ -376,6 +385,12 @@ insert into sys_role_menu values ('2', '1057');
 insert into sys_role_menu values ('2', '1058');
 insert into sys_role_menu values ('2', '1059');
 insert into sys_role_menu values ('2', '1060');
+insert into sys_role_menu values ('2', '5');
+insert into sys_role_menu values ('2', '118');
+insert into sys_role_menu values ('2', '1061');
+insert into sys_role_menu values ('2', '1062');
+insert into sys_role_menu values ('2', '1063');
+insert into sys_role_menu values ('2', '1064');
 
 -- ----------------------------
 -- 8、角色和部门关联表  角色1-N部门
@@ -471,6 +486,7 @@ insert into sys_dict_type values(7,  '通知类型', 'sys_notice_type',     '0',
 insert into sys_dict_type values(8,  '通知状态', 'sys_notice_status',   '0', 'admin', sysdate(), '', null, '通知状态列表');
 insert into sys_dict_type values(9,  '操作类型', 'sys_oper_type',       '0', 'admin', sysdate(), '', null, '操作类型列表');
 insert into sys_dict_type values(10, '系统状态', 'sys_common_status',   '0', 'admin', sysdate(), '', null, '登录状态列表');
+insert into sys_dict_type values(11, '名单类型', 'master_list_type',    '0', 'admin', sysdate(), '', null, '黑白名单类型');
 
 
 -- ----------------------------
@@ -526,6 +542,8 @@ insert into sys_dict_data values(26, 8,  '生成代码', '8',       'sys_oper_ty
 insert into sys_dict_data values(27, 9,  '清空数据', '9',       'sys_oper_type',       '',   'danger',  'N', '0', 'admin', sysdate(), '', null, '清空操作');
 insert into sys_dict_data values(28, 1,  '成功',     '0',       'sys_common_status',   '',   'primary', 'N', '0', 'admin', sysdate(), '', null, '正常状态');
 insert into sys_dict_data values(29, 2,  '失败',     '1',       'sys_common_status',   '',   'danger',  'N', '0', 'admin', sysdate(), '', null, '停用状态');
+insert into sys_dict_data values(30, 1,  '黑名单',   '1',       'master_list_type',    '',   'danger',  'Y', '0', 'admin', sysdate(), '', null, '黑名单');
+insert into sys_dict_data values(31, 2,  '白名单',   '2',       'master_list_type',    '',   'success', 'N', '0', 'admin', sysdate(), '', null, '白名单');
 
 
 -- ----------------------------
@@ -722,3 +740,24 @@ create table gen_table_column (
   update_time       datetime                                   comment '更新时间',
   primary key (column_id)
 ) engine=innodb auto_increment=1 comment = '代码生成业务表字段';
+
+
+-- ----------------------------
+-- 黑名单表
+-- ----------------------------
+drop table if exists sys_blacklist;
+create table sys_blacklist (
+  blacklist_id      bigint(20)      not null auto_increment    comment '黑名单ID',
+  employee_no       varchar(30)     not null                   comment '工号',
+  list_type         char(1)         not null default '1'       comment '名单类型（1黑名单 2白名单）',
+  create_by         varchar(64)     default ''                 comment '创建者',
+  create_time       datetime                                   comment '创建时间',
+  update_by         varchar(64)     default ''                 comment '更新者',
+  update_time       datetime                                   comment '更新时间',
+  remark            varchar(500)    default null               comment '备注',
+  primary key (blacklist_id),
+  unique key uk_sys_blacklist_employee_no (employee_no)
+) engine=innodb auto_increment=100 comment = '黑名单表';
+
+insert into sys_blacklist values(1, 'E000012345', '1', 'admin', sysdate(), '', null, '初始化');
+insert into sys_blacklist values(2, 'E000012346', '1', 'admin', sysdate(), '', null, '初始化');

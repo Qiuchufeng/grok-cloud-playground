@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xiaofeng.system.mapper.SysBlacklistMapper">
+
+	<resultMap type="SysBlacklist" id="SysBlacklistResult">
+		<id     property="blacklistId"   column="blacklist_id"  />
+		<result property="employeeNo"    column="employee_no"   />
+		<result property="nickName"      column="nick_name"     />
+		<result property="listType"      column="list_type"     />
+		<result property="createBy"      column="create_by"     />
+		<result property="createTime"    column="create_time"   />
+		<result property="updateBy"      column="update_by"     />
+		<result property="updateTime"    column="update_time"   />
+		<result property="remark"        column="remark"        />
+	</resultMap>
+
+	<sql id="selectBlacklistVo">
+        select b.blacklist_id, b.employee_no, b.list_type, b.create_by, b.create_time, b.update_by, b.update_time, b.remark,
+               u.nick_name
+		from sys_blacklist b
+		left join sys_user u on u.employee_no = b.employee_no and u.del_flag = '0'
+    </sql>
+
+	<select id="selectBlacklistList" parameterType="SysBlacklist" resultMap="SysBlacklistResult">
+	    <include refid="selectBlacklistVo"/>
+		<where>
+			<if test="employeeNo != null and employeeNo != ''">
+				AND b.employee_no like concat('%', #{employeeNo}, '%')
+			</if>
+			<if test="nickName != null and nickName != ''">
+				AND u.nick_name like concat('%', #{nickName}, '%')
+			</if>
+			<if test="listType != null and listType != ''">
+				AND b.list_type = #{listType}
+			</if>
+		</where>
+	</select>
+
+	<select id="selectBlacklistById" parameterType="Long" resultMap="SysBlacklistResult">
+		<include refid="selectBlacklistVo"/>
+		where b.blacklist_id = #{blacklistId}
+	</select>
+
+	<select id="checkEmployeeNoUnique" parameterType="String" resultMap="SysBlacklistResult">
+		select blacklist_id, employee_no from sys_blacklist where employee_no = #{employeeNo} limit 1
+	</select>
+
+ 	<insert id="insertBlacklist" parameterType="SysBlacklist" useGeneratedKeys="true" keyProperty="blacklistId">
+ 		insert into sys_blacklist(
+ 			<if test="blacklistId != null and blacklistId != 0">blacklist_id,</if>
+ 			<if test="employeeNo != null and employeeNo != ''">employee_no,</if>
+ 			<if test="listType != null and listType != ''">list_type,</if>
+ 			<if test="remark != null and remark != ''">remark,</if>
+ 			<if test="createBy != null and createBy != ''">create_by,</if>
+ 			create_time
+ 		)values(
+ 			<if test="blacklistId != null and blacklistId != 0">#{blacklistId},</if>
+ 			<if test="employeeNo != null and employeeNo != ''">#{employeeNo},</if>
+ 			<if test="listType != null and listType != ''">#{listType},</if>
+ 			<if test="remark != null and remark != ''">#{remark},</if>
+ 			<if test="createBy != null and createBy != ''">#{createBy},</if>
+ 			sysdate()
+ 		)
+	</insert>
+
+	<delete id="deleteBlacklistByIds" parameterType="Long">
+ 		delete from sys_blacklist where blacklist_id in
+ 		<foreach collection="array" item="blacklistId" open="(" separator="," close=")">
+ 			#{blacklistId}
+        </foreach>
+ 	</delete>
+
+</mapper>
