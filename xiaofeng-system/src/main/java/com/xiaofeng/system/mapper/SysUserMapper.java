@@ -144,4 +144,20 @@ public interface SysUserMapper
      * @return 结果
      */
     public SysUser checkEmailUnique(String email);
+
+    /**
+     * 校验工号是否唯一
+     *
+     * @param employeeNo 工号
+     * @return 结果
+     */
+    public SysUser checkEmployeeNoUnique(String employeeNo);
+
+    /**
+     * 通过工号查询用户
+     *
+     * @param employeeNo 工号
+     * @return 用户对象信息
+     */
+    public SysUser selectUserByEmployeeNo(String employeeNo);
 }
