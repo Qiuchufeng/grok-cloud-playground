@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>黑名单管理 · 云端交付简报</title>
+  <meta name="description" content="ESL 员工自助申请平台 Master 黑名单管理：需求、过程、技术亮点与实测成果。" />
+  <meta property="og:title" content="黑名单管理 · 云端交付简报" />
+  <meta property="og:description" content="按要件定义在现有小峰系统落地黑名单管理，覆盖工号主数据、双端校验与实测录像。" />
+  <meta property="og:image" content="images/list.png" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <small>ESL · Master</small>
+      <strong>黑名单管理交付简报</strong>
+    </a>
+    <nav class="nav">
+      <a href="#need">需求</a>
+      <a href="#process">过程</a>
+      <a href="#tech">亮点</a>
+      <a href="#result">成果</a>
+      <a href="#cases">测试</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" id="top">
+      <div>
+        <p class="kicker">Cloud Agent 闭环交付</p>
+        <h1>把要件变成可上线的黑名单管理</h1>
+        <p class="lead">
+          依据《要件定义书》04-7，在现有小峰前后端框架上落地 Master 菜单、工号主数据和黑名单台账。
+          规则先问清，代码对齐现有写法，再用浏览器把查询、新增、拦截、删除、导出走通。
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#result">看 50 秒操作录像</a>
+          <a class="btn btn-ghost" href="files/blacklist-test-cases.xlsx">下载测试案例</a>
+        </div>
+      </div>
+      <figure class="hero-shot">
+        <img src="images/list.png" alt="黑名单管理列表：工号、姓名、名单类型、删除" />
+        <figcaption>列表只保留要件要求的四列，操作只有删除。</figcaption>
+      </figure>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><b>2</b><span>前后端仓库同步改造</span></div>
+      <div class="stat"><b>16</b><span>条可执行测试案例</span></div>
+      <div class="stat"><b>双端</b><span>名单类型强制锁定</span></div>
+      <div class="stat"><b>已合入</b><span>主干可直接演示</span></div>
+    </div>
+
+    <section id="need">
+      <h2>需求抓什么</h2>
+      <p class="section-lead">来源是 ESL 员工自助申请平台 PC 端要件，不是另起一套系统。画面在 Master 下，和现有用户、权限、字典一套走。</p>
+      <div class="req-grid">
+        <article class="panel">
+          <h3>画面范围</h3>
+          <ul>
+            <li>列表：工号、姓名、名单类型、操作。不显示编号、状态、修改。</li>
+            <li>查询：工号、姓名模糊查找；重置清空条件；导出当前结果。</li>
+            <li>新增弹窗标题为「添加黑白名单(特殊人员)」，工号必填。</li>
+            <li>用户管理同步增加工号，列表、查询、新增、修改、详情、导入导出一并带上。</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3>拍板后的业务规则</h3>
+          <ul class="rules">
+            <li>名单类型下拉有黑/白，默认黑名单且禁止改。</li>
+            <li>黑名单独立建表，用工号关联用户表带出姓名，姓名不落库。</li>
+            <li>同一工号不能重复进黑名单。</li>
+            <li>停用、已删除用户不能加入；用户后来被删，黑名单行保留、姓名变空。</li>
+            <li>删除是物理删除，先确认再删。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="process">
+      <h2>怎么做出来的</h2>
+      <p class="section-lead">云端开发不是直接写代码。先把要件里含糊的点问清，再按岗位管理那套拆层，最后用真实页面证明。</p>
+      <div class="steps">
+        <article class="step">
+          <div class="n">01</div>
+          <h3>读要件</h3>
+          <p>拆 04-7-1 列表、04-7-2 新增，对齐字段、按钮和列表列。</p>
+        </article>
+        <article class="step">
+          <div class="n">02</div>
+          <h3>问清规则</h3>
+          <p>名单类型、工号来源、重复策略、删除方式、停用用户，全部确认后再动代码。</p>
+        </article>
+        <article class="step">
+          <div class="n">03</div>
+          <h3>按现有风格落地</h3>
+          <p>Controller / Service / Mapper、权限按钮、字典、导入导出，写法对齐用户管理和岗位管理。</p>
+        </article>
+        <article class="step">
+          <div class="n">04</div>
+          <h3>浏览器实测</h3>
+          <p>登录后走查询、校验失败、新增李四、删除、导出，截图和录像留证。</p>
+        </article>
+        <article class="step">
+          <div class="n">05</div>
+          <h3>测试文档</h3>
+          <p>按原测试案例模板列头重写 16 条，样式不动，便于测试接手。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tech">
+      <h2>核心技术亮点</h2>
+      <p class="section-lead">给领导看的不是页面堆了多少按钮，而是名单数据不会脏、规则不会被绕过、改动能嵌进现有系统。</p>
+      <div class="highlights">
+        <article class="hl feature">
+          <span class="tag">不可绕过</span>
+          <h3>名单类型双端锁定</h3>
+          <p>界面下拉保留黑/白字典，但控件禁用，操作人员改不了。服务端新增时把类型强制写成黑名单，请求里传白名单也不生效。页面拦住误操作，接口拦住越权调用。</p>
+          <div class="arch">
+            <div class="arch-card">
+              <strong>前端</strong>
+              <span>el-select disabled<br>默认值 = 黑名单</span>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-card">
+              <strong>后端</strong>
+              <span>setListType("1")<br>不信任客户端入参</span>
+            </div>
+          </div>
+        </article>
+        <article class="hl">
+          <span class="tag">主数据</span>
+          <h3>工号是唯一键，姓名实时带出</h3>
+          <p>sys_user 增加 employee_no，唯一索引。sys_blacklist 只存工号。列表左连接未删除用户的昵称，人走了名单还在，姓名显示为空，不制造两份姓名。</p>
+        </article>
+        <article class="hl">
+          <span class="tag">业务闭环</span>
+          <h3>能进名单的人必须是有效用户</h3>
+          <p>工号不存在、已停用、已删除、已在黑名单，四类情况服务端直接拒绝。前端必填只是第一道，真正的门在 Service。</p>
+        </article>
+        <article class="hl">
+          <span class="tag">工程约束</span>
+          <h3>嵌进现有权限和代码结构</h3>
+          <p>菜单挂在 Master，按钮权限到查询 / 新增 / 删除 / 导出。接口 /master/blacklist，和岗位、用户同一套分页、日志、Excel 导出，后续同事能按原项目习惯维护。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="result">
+      <h2>实测成果</h2>
+      <p class="section-lead">下面是云端环境里用管理员账号跑通的真实界面。录像约 50 秒，覆盖列表、查询、新增锁定、校验、用户工号和删除。</p>
+      <div class="video-box">
+        <video controls preload="metadata" poster="images/list.png">
+          <source src="media/demo.mp4" type="video/mp4" />
+          当前浏览器无法播放录像，请下载测试案例或查看下方截图。
+        </video>
+        <div class="video-meta">
+          <span>操作录像 · 无配音 · 可全屏</span>
+          <a href="media/demo.mp4" download="blacklist-demo.mp4">下载 MP4</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>关键画面</h2>
+      <p class="section-lead">点击图片可放大。四张图分别对应列表形态、规则锁定、用户主数据、新增成功。</p>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="images/list.png" alt="黑名单列表" data-full="images/list.png" />
+          <figcaption>Master / 黑名单管理。列：工号、姓名、名单类型、删除。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/add-dialog.png" alt="新增弹窗名单类型禁用" data-full="images/add-dialog.png" />
+          <figcaption>新增弹窗。名单类型显示黑名单，下拉点不开。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/user-list.png" alt="用户管理工号列" data-full="images/user-list.png" />
+          <figcaption>用户管理补上工号，可按工号检索。admin / xiaofeng 已灌初始化工号。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/new-row.png" alt="新增李四进入黑名单" data-full="images/new-row.png" />
+          <figcaption>用户李四工号 E000088001 加入后，姓名自动带出，类型为黑名单。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="cases">
+      <h2>测试文档</h2>
+      <p class="section-lead">
+        用原《考勤系统测试案例》模板，删掉旧报表内容，按列头重写。判定担当、判定结果列留空，给测试填写。
+        <a href="files/blacklist-test-cases.xlsx">下载完整 Excel</a>
+      </p>
+      <table class="cases">
+        <thead>
+          <tr>
+            <th>项号</th>
+            <th>模块</th>
+            <th>重要度</th>
+            <th>功能点</th>
+            <th>预期</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>黑名单管理</td><td class="level-high">高</td><td>页面默认加载</td><td>只显示工号、姓名、名单类型、删除，初始化 2 条。</td></tr>
+          <tr><td>2-4</td><td>黑名单管理</td><td class="level-high">高</td><td>工号 / 姓名检索、重置</td><td>模糊查出对应行，重置后回到全部。</td></tr>
+          <tr><td>5</td><td>黑名单管理</td><td class="level-high">高</td><td>名单类型锁定</td><td>弹窗默认黑名单，下拉禁用。</td></tr>
+          <tr><td>6-8</td><td>黑名单管理</td><td class="level-high">高</td><td>工号必填 / 不存在 / 重复</td><td>分别提示不能为空、不存在、已存在。</td></tr>
+          <tr><td>10-11</td><td>用户管理</td><td class="level-high">高</td><td>工号展示与新增</td><td>列表可查工号，新增用户可填工号。</td></tr>
+          <tr><td>12-14</td><td>黑名单管理</td><td class="level-high">高</td><td>带出姓名、白名单改写、停用拦截</td><td>姓名自动出现；传白名单仍为黑；停用用户进不去。</td></tr>
+          <tr><td>15-16</td><td>黑名单管理</td><td class="level-mid">中</td><td>删除与导出</td><td>确认后物理删除；导出当前查询结果。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>交付了什么</h2>
+      <div class="deliver">
+        <article>
+          <h3>系统能力</h3>
+          <ul>
+            <li>Master → 黑名单管理</li>
+            <li>用户工号全链路</li>
+            <li>查询、新增、删除、导出</li>
+            <li>按钮级权限</li>
+          </ul>
+        </article>
+        <article>
+          <h3>数据与脚本</h3>
+          <ul>
+            <li>sys_user.employee_no</li>
+            <li>sys_blacklist 独立表</li>
+            <li>名单类型字典</li>
+            <li>已有库增量 SQL</li>
+          </ul>
+        </article>
+        <article>
+          <h3>验收材料</h3>
+          <ul>
+            <li>本页操作录像与截图</li>
+            <li>16 条测试案例 Excel</li>
+            <li>前后端均已合入主干</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <div>小峰管理系统 · 黑名单管理 · 给内部评审用的交付简报</div>
+    <div>要件 04-7-1 / 04-7-2 · 测试案例 16 条 · 2026-12</div>
+  </footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <img alt="放大预览" />
+  </div>
+  <script>
+    const modal = document.getElementById("modal");
+    const modalImg = modal.querySelector("img");
+    document.querySelectorAll(".shot img, .hero-shot img").forEach((img) => {
+      img.addEventListener("click", () => {
+        modalImg.src = img.getAttribute("data-full") || img.src;
+        modalImg.alt = img.alt;
+        modal.classList.add("open");
+      });
+    });
+    modal.addEventListener("click", () => modal.classList.remove("open"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") modal.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
