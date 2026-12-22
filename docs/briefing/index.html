@@ -20,6 +20,7 @@
     </a>
     <nav class="nav">
       <a href="#need">需求</a>
+      <a href="#clarify">澄清</a>
       <a href="#process">过程</a>
       <a href="#tech">亮点</a>
       <a href="#result">成果</a>
@@ -80,6 +81,63 @@
       </div>
     </section>
 
+    <section id="clarify">
+      <h2>澄清过程</h2>
+      <p class="section-lead">要件只画了画面，没写死数据怎么存、菜单挂哪、删不删库。开工前分两轮问清，你拍板后才写代码。第一轮之后你补充了用户管理也要带工号，于是继续问完第二轮。</p>
+
+      <p class="round-label">第一轮 · 名单怎么存、菜单位置、删法</p>
+      <ol class="qa">
+        <li>
+          <div class="q">名单类型下拉怎么用？要件里可编辑。</div>
+          <div class="a">下拉保留黑名单和白名单，默认选中黑名单，禁止修改。</div>
+        </li>
+        <li>
+          <div class="q">姓名存在哪？黑名单表自己存一份，还是跟用户走？</div>
+          <div class="a">用户表增加工号列；黑名单单独建表，用工号关联用户表显示姓名，姓名不落库。</div>
+        </li>
+        <li>
+          <div class="q">同一个工号进两次黑名单怎么办？</div>
+          <div class="a">严格唯一，重复工号直接拒绝。</div>
+        </li>
+        <li>
+          <div class="q">菜单挂在现有系统管理下，还是单独目录？</div>
+          <div class="a">新建一级菜单 Master，黑名单管理放在它下面。</div>
+        </li>
+        <li>
+          <div class="q">删除是改标记，还是从库里去掉？</div>
+          <div class="a">物理删除，先弹确认框再删。</div>
+        </li>
+      </ol>
+
+      <p class="round-label">第二轮 · 用户主数据、拦截规则、锁死方式</p>
+      <ol class="qa" start="6">
+        <li>
+          <div class="q">用户管理要不要一起改工号？</div>
+          <div class="a">要。列表、查询、新增、修改、详情、导入导出全链路加上工号。</div>
+        </li>
+        <li>
+          <div class="q">黑名单上的「姓名」用用户哪个字段？</div>
+          <div class="a">用用户昵称 nick_name，不用登录账号。</div>
+        </li>
+        <li>
+          <div class="q">工号字段怎么约束？</div>
+          <div class="a">最长 30、允许为空、全局唯一，保存前去掉首尾空格；个人资料那种不带工号的更新，不会把原工号清掉。</div>
+        </li>
+        <li>
+          <div class="q">停用或已删除的人能不能进黑名单？</div>
+          <div class="a">不能。停用、软删除都拦截。人后来被删，黑名单行保留，姓名显示为空。</div>
+        </li>
+        <li>
+          <div class="q">名单类型只靠页面禁用，够不够？</div>
+          <div class="a">不够。页面下拉禁用，服务端新增时仍强制写成黑名单，请求里传白名单也不生效。</div>
+        </li>
+        <li>
+          <div class="q">确认完是否直接开工？</div>
+          <div class="a">直接开工。初始化给 admin、xiaofeng 灌上工号，并各写一条黑名单样例。</div>
+        </li>
+      </ol>
+    </section>
+
     <section id="process">
       <h2>怎么做出来的</h2>
       <p class="section-lead">云端开发不是直接写代码。先把要件里含糊的点问清，再按岗位管理那套拆层，最后用真实页面证明。</p>
@@ -92,7 +150,7 @@
         <article class="step">
           <div class="n">02</div>
           <h3>问清规则</h3>
-          <p>名单类型、工号来源、重复策略、删除方式、停用用户，全部确认后再动代码。</p>
+          <p>两轮共 11 个点，你确认名单类型、工号、菜单、删除和拦截规则后才写代码。</p>
         </article>
         <article class="step">
           <div class="n">03</div>

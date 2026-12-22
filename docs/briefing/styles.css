@@ -188,6 +188,44 @@ h2 {
 .panel li + li, .rules li + li { margin-top: 8px; }
 .rules li::marker { color: var(--accent); }
 
+.round-label {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+.round-label + .qa { margin-bottom: 28px; }
+.qa {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  counter-reset: qa;
+}
+.qa[start="6"] { counter-reset: qa 5; }
+.qa li {
+  display: grid;
+  grid-template-columns: 1.05fr 1.35fr;
+  gap: 20px;
+  padding: 14px 18px 14px 48px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  counter-increment: qa;
+}
+.qa li:last-child { border-bottom: 0; }
+.qa li::before {
+  content: counter(qa);
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--accent);
+}
+.qa .q { color: var(--muted); font-size: 14px; }
+.qa .a { font-size: 15px; }
+
 .steps {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -343,7 +381,7 @@ h2 {
 .modal img { max-width: min(1200px, 100%); max-height: 90vh; }
 
 @media (max-width: 900px) {
-  .hero, .req-grid, .highlights, .gallery, .deliver, .stats, .steps, .arch {
+  .hero, .req-grid, .highlights, .gallery, .deliver, .stats, .steps, .arch, .qa li {
     grid-template-columns: 1fr;
   }
   .stat, .steps { border-right: 0; border-bottom: 1px solid var(--line); }
