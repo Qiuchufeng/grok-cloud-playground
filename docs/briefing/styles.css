@@ -177,6 +177,15 @@ body[data-mode="local"] .only-cloud { display: none !important; }
   color: var(--muted);
   font-size: 12px;
 }
+.local-card {
+  padding: 28px 24px;
+  min-height: 180px;
+}
+.local-card h3 {
+  margin: 8px 0 10px;
+  font-family: var(--serif);
+  font-size: 22px;
+}
 
 .stats {
   display: grid;

@@ -25,7 +25,7 @@
       <a href="#clarify">澄清</a>
       <a href="#process">过程</a>
       <a href="#tech">亮点</a>
-      <a href="#result">成果</a>
+      <a class="only-cloud" href="#result">成果</a>
       <a href="#cases">测试</a>
     </nav>
   </header>
@@ -41,7 +41,7 @@
     <section class="hero" id="top">
       <div>
         <p class="kicker only-cloud">云端 Cloud Agent 闭环交付</p>
-        <p class="kicker only-local">本机 Grok 全自动开发 · 点测需给测试点</p>
+        <p class="kicker only-local">本机 Grok 全自动开发</p>
         <h1>把要件变成可上线的黑名单管理</h1>
         <p class="lead only-cloud">
           依据《要件定义书》04-7，在远程沙箱里落地 Master 菜单、工号主数据和黑名单台账。
@@ -49,17 +49,26 @@
         </p>
         <p class="lead only-local">
           同一份要件，换成本机 Cursor + Grok。问清规则、改代码、起服务可以全自动。
-          自动点页面不是默认能力，需要把测试点交给 Grok；这份 16 条测试案例就够。
+          本机没有自动点页面的录像。验收材料是测试点和输出的 16 条测试案例。
         </p>
-        <div class="actions">
+        <div class="actions only-cloud">
           <a class="btn btn-primary" href="#result">看 50 秒操作录像</a>
           <a class="btn btn-ghost" href="files/blacklist-test-cases.xlsx">下载测试案例</a>
         </div>
+        <div class="actions only-local">
+          <a class="btn btn-primary" href="#points">看测试点</a>
+          <a class="btn btn-ghost" href="files/blacklist-test-cases.xlsx">下载测试案例</a>
+        </div>
       </div>
-      <figure class="hero-shot">
+      <figure class="hero-shot only-cloud">
         <img src="images/list.png" alt="黑名单管理列表：工号、姓名、名单类型、删除" />
         <figcaption>列表只保留要件要求的四列，操作只有删除。</figcaption>
       </figure>
+      <aside class="hero-shot local-card only-local">
+        <p class="tag">本机验收材料</p>
+        <h3>不展示自动点测画面</h3>
+        <p>本地 Grok 没有云端那套点击录像和截图。下面只保留交给它的测试点，以及按模板输出的测试案例 Excel。</p>
+      </aside>
     </section>
 
     <div class="stats">
@@ -299,55 +308,51 @@
 
       <div class="only-local">
         <h2>本地 Grok 怎么做出来的</h2>
-        <p class="section-lead">改代码、起服务这条链本地能全自动。自动点页面不是默认能力：本机没有云端那套浏览器机器人。要把点测也自动化，需要把测试点交给 Grok。</p>
+        <p class="section-lead">改代码、起服务可以全自动。本机没有自动点击的视频和页面，所以不展示那部分。验收看测试点和输出的测试案例。</p>
         <div class="deliver env">
           <article>
             <h3>跑在哪</h3>
             <p>工程师电脑上的 Cursor + Grok。打开 grok-cloud-playground 和 grok-vue-playground。</p>
           </article>
           <article>
-            <h3>默认能自动什么</h3>
-            <p>读要件、提问、改 Java/Vue/SQL、起 MySQL 和前后端、跑编译和接口。这些不用另给测试点。</p>
+            <h3>自动做什么</h3>
+            <p>读要件、提问、改 Java/Vue/SQL、起服务、跑编译和接口。</p>
           </article>
           <article>
-            <h3>点页面要另给测试点</h3>
-            <p>本机不会自己点查询、新增、删除。把 16 条测试案例丢进去，并明确说按条执行，Grok 才会按点测去点或写成可跑脚本。</p>
+            <h3>不展示什么</h3>
+            <p>没有云端那种自动点页面的录像和截图。下面只放测试点和案例表。</p>
           </article>
-        </div>
-        <div class="panel note">
-          <h3>和云端的差别</h3>
-          <p>云端沙箱自带浏览器自动化，按要件和澄清就能点、截图、录像，测试文档可以事后根据实测生成。本地要同等点测，需要你提供测试点：功能点、输入、预期结果。这份《黑名单管理测试案例》16 条就够用，不必再另写一套。</p>
         </div>
         <div class="steps six">
           <article class="step">
             <div class="n">01</div>
             <h3>本机丢入要件</h3>
-            <p>Cursor 打开两个仓库，把 04-7 Excel 丢进对话。Grok 先读画面和字段表，不直接改文件。</p>
+            <p>Cursor 打开两个仓库，把 04-7 Excel 丢进对话。Grok 先读画面和字段表。</p>
           </article>
           <article class="step">
             <div class="n">02</div>
             <h3>两轮澄清</h3>
-            <p>还是那 11 个点。本机 Grok 同样停下来问，你拍板后才动代码。</p>
+            <p>11 个点确认后再写。名单类型、工号、菜单、删除、停用拦截。</p>
           </article>
           <article class="step">
             <div class="n">03</div>
             <h3>本机按现有风格改</h3>
-            <p>同一套 Controller / Service / Mapper 和 Vue 页。diff 在 Cursor 里，可以随时打断。</p>
+            <p>同一套 Controller / Service / Mapper 和 Vue 页。</p>
           </article>
           <article class="step">
             <div class="n">04</div>
             <h3>本机拉起系统</h3>
-            <p>本机 MySQL、后端、前端。端口占用、依赖缺失由 Grok 在终端处理。到这一步还不点页面。</p>
+            <p>本机 MySQL、后端、前端。编译和接口在终端里验证。</p>
           </article>
           <article class="step">
             <div class="n">05</div>
-            <h3>按测试点点测</h3>
-            <p>把 16 条案例交给 Grok，并说「按项号自动点、对照预期」。没有测试点时，通常只停在编译和接口，页面要人自己点。</p>
+            <h3>给出测试点</h3>
+            <p>把要验的功能点、输入、预期交给 Grok。本页下面那张表就是。</p>
           </article>
           <article class="step">
             <div class="n">06</div>
-            <h3>本机提交</h3>
-            <p>git commit / push 出 PR。测试案例既是验收清单，也是本地自动点测的输入。</p>
+            <h3>输出测试案例</h3>
+            <p>按原测试模板写出 16 条 Excel，列头和样式不动。</p>
           </article>
         </div>
       </div>
@@ -391,10 +396,9 @@
       </div>
     </section>
 
-    <section id="result">
+    <section id="result" class="only-cloud">
       <h2>实测成果</h2>
-      <p class="section-lead only-cloud">下面是云端环境里用管理员账号跑通的真实界面。录像约 50 秒，覆盖列表、查询、新增锁定、校验、用户工号和删除。</p>
-      <p class="section-lead only-local">下面录像是云端浏览器自动点出来的。本地要同等点测，把同一份 16 条测试案例交给 Grok，并明确说按条执行。</p>
+      <p class="section-lead">下面是云端环境里用管理员账号跑通的真实界面。录像约 50 秒，覆盖列表、查询、新增锁定、校验、用户工号和删除。</p>
       <div class="video-box">
         <video controls preload="metadata" poster="images/list.png">
           <source src="media/demo.mp4" type="video/mp4" />
@@ -407,7 +411,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="only-cloud">
       <h2>关键画面</h2>
       <p class="section-lead">点击图片可放大。四张图分别对应列表形态、规则锁定、用户主数据、新增成功。</p>
       <div class="gallery">
@@ -430,10 +434,41 @@
       </div>
     </section>
 
+    <section id="points" class="only-local">
+      <h2>测试点</h2>
+      <p class="section-lead">交给本地 Grok 的验收输入。每条包含功能点、怎么操作、期望看到什么。不要求它自动点页面。</p>
+      <table class="cases">
+        <thead>
+          <tr>
+            <th>项号</th>
+            <th>测试点</th>
+            <th>输入</th>
+            <th>期望</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>列表默认加载</td><td>打开 Master / 黑名单管理</td><td>列只有工号、姓名、名单类型、删除。</td></tr>
+          <tr><td>2</td><td>工号检索</td><td>工号 E000012345，查询</td><td>只出对应 1 条。</td></tr>
+          <tr><td>3</td><td>姓名检索</td><td>姓名模糊查询</td><td>按用户昵称命中，工号带来姓名。</td></tr>
+          <tr><td>4</td><td>重置</td><td>先筛选再点重置</td><td>条件清空，列表恢复全部。</td></tr>
+          <tr><td>5</td><td>名单类型锁定</td><td>打开新增弹窗</td><td>默认黑名单，下拉不能改。</td></tr>
+          <tr><td>6</td><td>工号必填 / 不存在 / 重复</td><td>空、NOTEXIST、已有工号</td><td>分别提示不能为空、不存在、已存在。</td></tr>
+          <tr><td>7</td><td>用户管理工号</td><td>用户列表、新增、查询</td><td>工号可展示、可检索、可保存。</td></tr>
+          <tr><td>8</td><td>带出姓名与停用拦截</td><td>正常工号 / 停用工号</td><td>姓名自动出现；停用用户进不去。</td></tr>
+          <tr><td>9</td><td>删除与导出</td><td>确认删除；按当前查询导出</td><td>物理删除；Excel 为当前结果。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
     <section id="cases">
-      <h2>测试文档</h2>
-      <p class="section-lead">
+      <h2 class="only-cloud">测试文档</h2>
+      <h2 class="only-local">输出的测试案例</h2>
+      <p class="section-lead only-cloud">
         用原《考勤系统测试案例》模板，删掉旧报表内容，按列头重写。判定担当、判定结果列留空，给测试填写。
+        <a href="files/blacklist-test-cases.xlsx">下载完整 Excel</a>
+      </p>
+      <p class="section-lead only-local">
+        本地 Grok 按上面的测试点和原模板列头写出的案例。样式未改，判定列留空。
         <a href="files/blacklist-test-cases.xlsx">下载完整 Excel</a>
       </p>
       <table class="cases">
@@ -447,13 +482,22 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td>1</td><td>黑名单管理</td><td class="level-high">高</td><td>页面默认加载</td><td>只显示工号、姓名、名单类型、删除，初始化 2 条。</td></tr>
-          <tr><td>2-4</td><td>黑名单管理</td><td class="level-high">高</td><td>工号 / 姓名检索、重置</td><td>模糊查出对应行，重置后回到全部。</td></tr>
+          <tr><td>1</td><td>黑名单管理</td><td class="level-high">高</td><td>页面默认加载</td><td>列只有工号、姓名、名单类型、删除，初始化 2 条。</td></tr>
+          <tr><td>2</td><td>黑名单管理</td><td class="level-high">高</td><td>工号检索</td><td>工号 E000012345 查出 1 条。</td></tr>
+          <tr><td>3</td><td>黑名单管理</td><td class="level-high">高</td><td>姓名检索</td><td>按昵称模糊命中，带出工号。</td></tr>
+          <tr><td>4</td><td>黑名单管理</td><td class="level-mid">中</td><td>重置筛选</td><td>条件清空，列表恢复全部。</td></tr>
           <tr><td>5</td><td>黑名单管理</td><td class="level-high">高</td><td>名单类型锁定</td><td>弹窗默认黑名单，下拉禁用。</td></tr>
-          <tr><td>6-8</td><td>黑名单管理</td><td class="level-high">高</td><td>工号必填 / 不存在 / 重复</td><td>分别提示不能为空、不存在、已存在。</td></tr>
-          <tr><td>10-11</td><td>用户管理</td><td class="level-high">高</td><td>工号展示与新增</td><td>列表可查工号，新增用户可填工号。</td></tr>
-          <tr><td>12-14</td><td>黑名单管理</td><td class="level-high">高</td><td>带出姓名、白名单改写、停用拦截</td><td>姓名自动出现；传白名单仍为黑；停用用户进不去。</td></tr>
-          <tr><td>15-16</td><td>黑名单管理</td><td class="level-mid">中</td><td>删除与导出</td><td>确认后物理删除；导出当前查询结果。</td></tr>
+          <tr><td>6</td><td>黑名单管理</td><td class="level-high">高</td><td>工号必填</td><td>提示工号不能为空。</td></tr>
+          <tr><td>7</td><td>黑名单管理</td><td class="level-high">高</td><td>工号不存在</td><td>提示工号不存在。</td></tr>
+          <tr><td>8</td><td>黑名单管理</td><td class="level-high">高</td><td>工号重复</td><td>提示工号已存在。</td></tr>
+          <tr><td>9</td><td>黑名单管理</td><td class="level-mid">中</td><td>取消不保存</td><td>弹窗关闭，列表不变。</td></tr>
+          <tr><td>10</td><td>用户管理</td><td class="level-high">高</td><td>列表展示并检索工号</td><td>可按工号查出用户。</td></tr>
+          <tr><td>11</td><td>用户管理</td><td class="level-high">高</td><td>新增用户填工号</td><td>保存后列表出现该工号。</td></tr>
+          <tr><td>12</td><td>黑名单管理</td><td class="level-high">高</td><td>按工号带出姓名</td><td>只填工号，姓名自动出现。</td></tr>
+          <tr><td>13</td><td>黑名单管理</td><td class="level-high">高</td><td>传入白名单仍为黑</td><td>保存后类型仍是黑名单。</td></tr>
+          <tr><td>14</td><td>黑名单管理</td><td class="level-high">高</td><td>停用用户拦截</td><td>提示该用户已停用。</td></tr>
+          <tr><td>15</td><td>黑名单管理</td><td class="level-high">高</td><td>删除黑名单</td><td>确认后物理删除。</td></tr>
+          <tr><td>16</td><td>黑名单管理</td><td class="level-mid">中</td><td>导出当前查询</td><td>下载的 Excel 为当前结果。</td></tr>
         </tbody>
       </table>
     </section>
@@ -479,11 +523,19 @@
             <li>已有库增量 SQL</li>
           </ul>
         </article>
-        <article>
+        <article class="only-cloud">
           <h3>验收材料</h3>
           <ul>
             <li>本页操作录像与截图</li>
             <li>16 条测试案例 Excel</li>
+            <li>前后端均已合入主干</li>
+          </ul>
+        </article>
+        <article class="only-local">
+          <h3>验收材料</h3>
+          <ul>
+            <li>测试点 9 组</li>
+            <li>输出 16 条测试案例 Excel</li>
             <li>前后端均已合入主干</li>
           </ul>
         </article>
@@ -522,6 +574,7 @@
       });
       const url = new URL(location.href);
       url.searchParams.set("mode", mode);
+      if (mode === "local" && url.hash === "#result") url.hash = "#points";
       history.replaceState(null, "", url);
       if (scroll) document.getElementById("process").scrollIntoView({ behavior: "smooth" });
     };
