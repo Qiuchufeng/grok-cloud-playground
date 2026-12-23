@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>黑名单管理 · 云端交付简报</title>
+  <meta name="description" content="ESL 员工自助申请平台 Master 黑名单管理：需求、过程、技术亮点与实测成果。" />
+  <meta property="og:title" content="黑名单管理 · 云端交付简报" />
+  <meta property="og:description" content="按要件定义在现有小峰系统落地黑名单管理，覆盖工号主数据、双端校验与实测录像。" />
+  <meta property="og:image" content="images/list.png" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-mode="cloud">
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="stick">
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <small>ESL · Master</small>
+      <strong>黑名单管理交付简报</strong>
+    </a>
+    <nav class="nav">
+      <a href="#origin">来源</a>
+      <a href="#need">需求</a>
+      <a href="#spec">要件画面</a>
+      <a href="#clarify">澄清</a>
+      <a href="#process">过程</a>
+      <a href="#tech">亮点</a>
+      <a class="only-cloud" href="#result">成果</a>
+      <a href="#cases">测试</a>
+    </nav>
+  </header>
+  <div class="pager-wrap">
+    <div class="pager wrap" role="tablist" aria-label="切换开发过程">
+      <button type="button" role="tab" data-mode="cloud" aria-selected="true">云端全自动</button>
+      <button type="button" role="tab" data-mode="local" aria-selected="false">本地 Grok 全自动</button>
+    </div>
+  </div>
+  </div>
+
+  <main id="main" class="wrap">
+    <section class="hero" id="top">
+      <div>
+        <p class="kicker only-cloud">云端 Cloud Agent 闭环交付</p>
+        <p class="kicker only-local">本机 Grok 全自动开发</p>
+        <h1>把要件变成可上线的黑名单管理</h1>
+        <p class="lead only-cloud">
+          先用腾讯元宝 AI 录音笔记下讨论，再按原要件风格写成 04-7，然后才交给云端 Grok 自动开发。
+          远程沙箱落地 Master 菜单、工号和黑名单，浏览器把查询、新增、拦截、删除、导出走通。
+        </p>
+        <p class="lead only-local">
+          同一条前置链：元宝会议纪要 → 按原风格补要件 → 本机 Cursor + Grok 改代码、起服务。
+          本机没有自动点页面的录像。验收材料是测试点和输出的 16 条测试案例。
+        </p>
+        <div class="actions only-cloud">
+          <a class="btn btn-primary" href="#result">看 50 秒操作录像</a>
+          <a class="btn btn-ghost" href="files/blacklist-test-cases.xlsx">下载测试案例</a>
+        </div>
+        <div class="actions only-local">
+          <a class="btn btn-primary" href="#points">看测试点</a>
+          <a class="btn btn-ghost" href="files/blacklist-test-cases.xlsx">下载测试案例</a>
+        </div>
+      </div>
+      <figure class="hero-shot only-cloud">
+        <img src="images/list.png" alt="黑名单管理列表：工号、姓名、名单类型、删除" data-full="images/list.png" />
+        <figcaption>列表只保留要件要求的四列，操作只有删除。</figcaption>
+      </figure>
+      <aside class="hero-shot local-card only-local">
+        <p class="tag">本机验收材料</p>
+        <h3>不展示自动点测画面</h3>
+        <p>本地 Grok 没有云端那套点击录像和截图。下面只保留交给它的测试点，以及按模板输出的测试案例 Excel。</p>
+      </aside>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><b>2</b><span>前后端仓库同步改造</span></div>
+      <div class="stat"><b>16</b><span>条可执行测试案例</span></div>
+      <div class="stat"><b>双端</b><span>名单类型强制锁定</span></div>
+      <div class="stat"><b>已合入</b><span>主干可直接演示</span></div>
+    </div>
+
+    <section id="origin">
+      <h2>Grok 开发之前</h2>
+      <p class="section-lead">黑名单不是直接丢给 Grok 开写的。先开会对齐，用腾讯元宝的 AI 录音笔生成会议记录，再拿这份记录去改要件定义、按原有风格增补功能画面，要件齐了才进入自动开发。</p>
+      <div class="origin-flow">
+        <article>
+          <span>01</span>
+          <h3>腾讯元宝开会</h3>
+          <p>AI 录音笔转写并生成会议纪要，把工号主数据、名单类型锁定、独立建表这些口径先记下来。</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>按原风格补要件</h3>
+          <p>用会议记录改《要件定义书》，模仿原有 画面及功能 的写法，增补 04-7-1 列表和 04-7-2 新增。</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>再交给 Grok</h3>
+          <p>要件齐了之后，才把 04-7 丢给云端或本地 Grok 做自动开发、澄清和验收。</p>
+        </article>
+      </div>
+      <figure class="shot meeting">
+        <img src="images/yuanbao-meeting.png" alt="腾讯元宝 AI 录音笔生成的黑名单管理功能开发会议记录" data-full="images/yuanbao-meeting.png" />
+        <figcaption>腾讯元宝 AI 录音笔 · 黑名单管理功能开发讨论 · AI 会议记录</figcaption>
+      </figure>
+    </section>
+
+    <section id="need">
+      <h2>需求抓什么</h2>
+      <p class="section-lead">来源是 ESL 员工自助申请平台 PC 端要件，不是另起一套系统。画面在 Master 下，和现有用户、权限、字典一套走。这一节是会议纪要落进要件之后的范围。</p>
+      <div class="req-grid">
+        <article class="panel">
+          <h3>画面范围</h3>
+          <ul>
+            <li>列表：工号、姓名、名单类型、操作。不显示编号、状态、修改。</li>
+            <li>查询：工号、姓名模糊查找；重置清空条件；导出当前结果。</li>
+            <li>新增弹窗标题为「添加黑白名单(特殊人员)」，工号必填。</li>
+            <li>用户管理同步增加工号，列表、查询、新增、修改、详情、导入导出一并带上。</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3>拍板后的业务规则</h3>
+          <ul class="rules">
+            <li>名单类型下拉有黑/白，默认黑名单且禁止改。</li>
+            <li>黑名单独立建表，用工号关联用户表带出姓名，姓名不落库。</li>
+            <li>同一工号不能重复进黑名单。</li>
+            <li>停用、已删除用户不能加入；用户后来被删，黑名单行保留、姓名变空。</li>
+            <li>删除是物理删除，先确认再删。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="spec">
+      <h2>要件定义画面</h2>
+      <p class="section-lead">
+        根据上面的元宝会议记录，模仿原有要件定义书的风格增补出来。04-7-1 列表、04-7-2 新增，左侧菜单、查询区和弹窗都按原表写法。
+        <a href="files/requirement-04-7.xlsx">下载要件 Excel</a>
+      </p>
+
+      <p class="round-label">04-7-1 · 黑名单管理列表</p>
+      <div class="spec-meta">ESL员工自助申请平台项目PC端 · 模块 Master · 画面 黑名单管理列表</div>
+      <div class="wire">
+        <div class="wire-top">
+          <span>ESL员工自助申请平台</span>
+          <span>Master</span>
+        </div>
+        <div class="wire-body">
+          <aside class="wire-nav">
+            <div>首页</div>
+            <div>系统管理</div>
+            <div class="sub">用户组管理</div>
+            <div class="sub">用户管理</div>
+            <div class="sub">操作日志</div>
+            <div>员工考勤管理</div>
+            <div>报表查看</div>
+            <div>Master</div>
+            <div class="sub on">黑名单管理</div>
+            <div class="sub">操作员继承</div>
+            <div>考勤申请</div>
+          </aside>
+          <div class="wire-main">
+            <div class="wire-tab">● 黑名单管理 ×</div>
+            <h3>黑名单管理列表</h3>
+            <div class="wire-search">
+              <label>工号 <input placeholder="" disabled /></label>
+              <label>姓名 <input placeholder="" disabled /></label>
+              <button type="button" class="w-btn">查询</button>
+              <button type="button" class="w-btn ghost">重置</button>
+            </div>
+            <div class="wire-actions">
+              <button type="button" class="w-btn">新增</button>
+              <button type="button" class="w-btn ghost">导出</button>
+            </div>
+            <table class="wire-table">
+              <thead>
+                <tr><th>工号</th><th>姓名</th><th>名单类型</th><th>操作</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>E000012345</td><td>张三</td><td>黑名单</td><td class="link">删除</td></tr>
+                <tr><td>E000012346</td><td>李四</td><td>黑名单</td><td class="link">删除</td></tr>
+                <tr><td>E000012347</td><td>王五</td><td>黑名单</td><td class="link">删除</td></tr>
+                <tr><td>E000012348</td><td>赵六</td><td>黑名单</td><td class="link">删除</td></tr>
+              </tbody>
+            </table>
+            <div class="wire-page">共 88 条</div>
+          </div>
+        </div>
+      </div>
+      <p class="wire-note">列是工号、姓名、名单类型、操作。操作只保留删除，不显示编号、状态、修改。</p>
+
+      <p class="round-label">04-7-2 · 黑名单新增</p>
+      <div class="spec-meta">ESL员工自助申请平台项目PC端 · 模块 Master · 画面 黑名单新增</div>
+      <div class="wire">
+        <div class="wire-top">
+          <span>ESL员工自助申请平台</span>
+          <span>Master</span>
+        </div>
+        <div class="wire-body">
+          <aside class="wire-nav">
+            <div>首页</div>
+            <div>系统管理</div>
+            <div>员工考勤管理</div>
+            <div>报表查看</div>
+            <div>Master</div>
+            <div class="sub on">黑名单管理</div>
+            <div>考勤申请</div>
+          </aside>
+          <div class="wire-main dim">
+            <div class="wire-tab">● 黑名单管理 ×</div>
+            <h3>黑名单新增</h3>
+            <div class="wire-dialog">
+              <header>添加黑白名单(特殊人员) <span>×</span></header>
+              <div class="dlg-row"><span>工号</span><input value="请输入工号" disabled /></div>
+              <div class="dlg-row"><span>名单类型</span><input value="黑名单" disabled /></div>
+              <div class="dlg-actions">
+                <button type="button" class="w-btn">确定</button>
+                <button type="button" class="w-btn ghost">取消</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="wire-note">工号必填，占位「请输入工号」。画面里名单类型显示为黑名单。确定保存，取消或右上角关闭不保存。</p>
+    </section>
+
+    <section id="clarify">
+      <h2>澄清过程</h2>
+      <p class="section-lead">会议纪要和要件已经把画面画出来了，但还没写死数据怎么存、菜单挂哪、删不删库。Grok 开工前分两轮问清，你拍板后才写代码。第一轮之后你补充了用户管理也要带工号，于是继续问完第二轮。</p>
+
+      <p class="round-label">第一轮 · 名单怎么存、菜单位置、删法</p>
+      <ol class="qa">
+        <li>
+          <div class="q">名单类型下拉怎么用？要件里可编辑。</div>
+          <div class="a">下拉保留黑名单和白名单，默认选中黑名单，禁止修改。</div>
+        </li>
+        <li>
+          <div class="q">姓名存在哪？黑名单表自己存一份，还是跟用户走？</div>
+          <div class="a">用户表增加工号列；黑名单单独建表，用工号关联用户表显示姓名，姓名不落库。</div>
+        </li>
+        <li>
+          <div class="q">同一个工号进两次黑名单怎么办？</div>
+          <div class="a">严格唯一，重复工号直接拒绝。</div>
+        </li>
+        <li>
+          <div class="q">菜单挂在现有系统管理下，还是单独目录？</div>
+          <div class="a">新建一级菜单 Master，黑名单管理放在它下面。</div>
+        </li>
+        <li>
+          <div class="q">删除是改标记，还是从库里去掉？</div>
+          <div class="a">物理删除，先弹确认框再删。</div>
+        </li>
+      </ol>
+
+      <p class="round-label">第二轮 · 用户主数据、拦截规则、锁死方式</p>
+      <ol class="qa" start="6">
+        <li>
+          <div class="q">用户管理要不要一起改工号？</div>
+          <div class="a">要。列表、查询、新增、修改、详情、导入导出全链路加上工号。</div>
+        </li>
+        <li>
+          <div class="q">黑名单上的「姓名」用用户哪个字段？</div>
+          <div class="a">用用户昵称 nick_name，不用登录账号。</div>
+        </li>
+        <li>
+          <div class="q">工号字段怎么约束？</div>
+          <div class="a">最长 30、允许为空、全局唯一，保存前去掉首尾空格；个人资料那种不带工号的更新，不会把原工号清掉。</div>
+        </li>
+        <li>
+          <div class="q">停用或已删除的人能不能进黑名单？</div>
+          <div class="a">不能。停用、软删除都拦截。人后来被删，黑名单行保留，姓名显示为空。</div>
+        </li>
+        <li>
+          <div class="q">名单类型只靠页面禁用，够不够？</div>
+          <div class="a">不够。页面下拉禁用，服务端新增时仍强制写成黑名单，请求里传白名单也不生效。</div>
+        </li>
+        <li>
+          <div class="q">确认完是否直接开工？</div>
+          <div class="a">直接开工。初始化给 admin、xiaofeng 灌上工号，并各写一条黑名单样例。</div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="process">
+      <div class="only-cloud">
+        <h2>云端怎么做出来的</h2>
+        <p class="section-lead">要件已经由元宝会议记录按原风格写好。Cloud Agent 从读 04-7 开始，在远程沙箱里全自动跑完。人只拍板规则，不配环境、不手工点页面。</p>
+        <div class="deliver env">
+          <article>
+            <h3>跑在哪</h3>
+            <p>远程 Linux 沙箱，预装 JDK、Maven、Node。不占用本机端口和数据库。</p>
+          </article>
+          <article>
+            <h3>环境谁起</h3>
+            <p>Agent 自己起 MySQL、补日志目录、解登录验证码，环境坏了它自己修。</p>
+          </article>
+          <article>
+            <h3>怎么验收</h3>
+            <p>云端浏览器自动登录、点击、截图、录像。同事打开 Agent 链接就能看过程。</p>
+          </article>
+        </div>
+        <div class="steps six">
+          <article class="step">
+            <div class="n">01</div>
+            <h3>远程拉仓</h3>
+            <p>沙箱拉齐前后端仓库，读已经增补好的 04-7-1 列表和 04-7-2 新增。</p>
+          </article>
+          <article class="step">
+            <div class="n">02</div>
+            <h3>两轮澄清</h3>
+            <p>11 个点全部确认后再写。名单类型、工号、菜单、删除、停用拦截。</p>
+          </article>
+          <article class="step">
+            <div class="n">03</div>
+            <h3>按现有风格改</h3>
+            <p>Controller / Service / Mapper、Vue 页面、权限按钮、增量 SQL，对齐岗位和用户管理。</p>
+          </article>
+          <article class="step">
+            <div class="n">04</div>
+            <h3>沙箱自起系统</h3>
+            <p>起 MySQL、后端、前端。缺目录、缺依赖、验证码过不去，都在远程处理。</p>
+          </article>
+          <article class="step">
+            <div class="n">05</div>
+            <h3>云端浏览器实测</h3>
+            <p>自动走查询、校验失败、新增李四、删除、导出，截图和录像留证。</p>
+          </article>
+          <article class="step">
+            <div class="n">06</div>
+            <h3>测试文档</h3>
+            <p>按原测试模板重写 16 条，并生成给领导看的介绍站。</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="only-local">
+        <h2>本地 Grok 怎么做出来的</h2>
+        <p class="section-lead">要件已经由元宝会议记录按原风格写好。本机 Grok 从读 04-7 开始改代码、起服务。没有自动点击的视频和页面，验收看测试点和输出的测试案例。</p>
+        <div class="deliver env">
+          <article>
+            <h3>跑在哪</h3>
+            <p>工程师电脑上的 Cursor + Grok。打开 grok-cloud-playground 和 grok-vue-playground。</p>
+          </article>
+          <article>
+            <h3>自动做什么</h3>
+            <p>读要件、提问、改 Java/Vue/SQL、起服务、跑编译和接口。</p>
+          </article>
+          <article>
+            <h3>不展示什么</h3>
+            <p>没有云端那种自动点页面的录像和截图。下面只放测试点和案例表。</p>
+          </article>
+        </div>
+        <div class="steps six">
+          <article class="step">
+            <div class="n">01</div>
+            <h3>本机丢入要件</h3>
+            <p>Cursor 打开两个仓库，把已经增补好的 04-7 Excel 丢进对话。Grok 先读画面和字段表。</p>
+          </article>
+          <article class="step">
+            <div class="n">02</div>
+            <h3>两轮澄清</h3>
+            <p>11 个点确认后再写。名单类型、工号、菜单、删除、停用拦截。</p>
+          </article>
+          <article class="step">
+            <div class="n">03</div>
+            <h3>本机按现有风格改</h3>
+            <p>同一套 Controller / Service / Mapper 和 Vue 页。</p>
+          </article>
+          <article class="step">
+            <div class="n">04</div>
+            <h3>本机拉起系统</h3>
+            <p>本机 MySQL、后端、前端。编译和接口在终端里验证。</p>
+          </article>
+          <article class="step">
+            <div class="n">05</div>
+            <h3>给出测试点</h3>
+            <p>把要验的功能点、输入、预期交给 Grok。本页下面那张表就是。</p>
+          </article>
+          <article class="step">
+            <div class="n">06</div>
+            <h3>输出测试案例</h3>
+            <p>按原测试模板写出 16 条 Excel，列头和样式不动。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech">
+      <h2>核心技术亮点</h2>
+      <p class="section-lead">这一段不讲页面多了几个按钮，而讲名单数据不会脏、规则不会被绕过、改动能嵌进现有系统。</p>
+      <div class="highlights">
+        <article class="hl feature">
+          <span class="tag">不可绕过</span>
+          <h3>名单类型双端锁定</h3>
+          <p>界面下拉保留黑/白字典，但控件禁用，操作人员改不了。服务端新增时把类型强制写成黑名单，请求里传白名单也不生效。页面拦住误操作，接口拦住越权调用。</p>
+          <div class="arch">
+            <div class="arch-card">
+              <strong>前端</strong>
+              <span>el-select disabled<br>默认值 = 黑名单</span>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-card">
+              <strong>后端</strong>
+              <span>setListType("1")<br>不信任客户端入参</span>
+            </div>
+          </div>
+        </article>
+        <article class="hl">
+          <span class="tag">主数据</span>
+          <h3>工号是唯一键，姓名实时带出</h3>
+          <p>sys_user 增加 employee_no，唯一索引。sys_blacklist 只存工号。列表左连接未删除用户的昵称，人走了名单还在，姓名显示为空，不制造两份姓名。</p>
+        </article>
+        <article class="hl">
+          <span class="tag">业务闭环</span>
+          <h3>能进名单的人必须是有效用户</h3>
+          <p>工号不存在、已停用、已删除、已在黑名单，四类情况服务端直接拒绝。前端必填只是第一道，真正的门在 Service。</p>
+        </article>
+        <article class="hl">
+          <span class="tag">工程约束</span>
+          <h3>嵌进现有权限和代码结构</h3>
+          <p>菜单挂在 Master，按钮权限到查询 / 新增 / 删除 / 导出。接口 /master/blacklist，和岗位、用户同一套分页、日志、Excel 导出，后续同事能按原项目习惯维护。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="result" class="only-cloud">
+      <h2>实测成果</h2>
+      <p class="section-lead">下面是云端环境里用管理员账号跑通的真实界面。录像约 50 秒，覆盖列表、查询、新增锁定、校验、用户工号和删除。</p>
+      <div class="video-box">
+        <video controls preload="metadata" poster="images/list.png">
+          <source src="media/demo.mp4" type="video/mp4" />
+          当前浏览器无法播放录像，请下载测试案例或查看下方截图。
+        </video>
+        <div class="video-meta">
+          <span>操作录像 · 无配音 · 可全屏</span>
+          <a href="media/demo.mp4" download="blacklist-demo.mp4">下载 MP4</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="only-cloud">
+      <h2>关键画面</h2>
+      <p class="section-lead">点击图片可放大。四张图分别对应列表形态、规则锁定、用户主数据、新增成功。</p>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="images/list.png" alt="黑名单列表" data-full="images/list.png" />
+          <figcaption>Master / 黑名单管理。列：工号、姓名、名单类型、删除。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/add-dialog.png" alt="新增弹窗名单类型禁用" data-full="images/add-dialog.png" />
+          <figcaption>新增弹窗。名单类型显示黑名单，下拉点不开。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/user-list.png" alt="用户管理工号列" data-full="images/user-list.png" />
+          <figcaption>用户管理补上工号，可按工号检索。admin / xiaofeng 已灌初始化工号。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/new-row.png" alt="新增李四进入黑名单" data-full="images/new-row.png" />
+          <figcaption>用户李四工号 E000088001 加入后，姓名自动带出，类型为黑名单。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="points" class="only-local">
+      <h2>测试点</h2>
+      <p class="section-lead">交给本地 Grok 的验收输入。每条包含功能点、怎么操作、期望看到什么。不要求它自动点页面。</p>
+      <table class="cases">
+        <thead>
+          <tr>
+            <th>项号</th>
+            <th>测试点</th>
+            <th>输入</th>
+            <th>期望</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>列表默认加载</td><td>打开 Master / 黑名单管理</td><td>列只有工号、姓名、名单类型、删除。</td></tr>
+          <tr><td>2</td><td>工号检索</td><td>工号 E000012345，查询</td><td>只出对应 1 条。</td></tr>
+          <tr><td>3</td><td>姓名检索</td><td>姓名模糊查询</td><td>按用户昵称命中，工号带来姓名。</td></tr>
+          <tr><td>4</td><td>重置</td><td>先筛选再点重置</td><td>条件清空，列表恢复全部。</td></tr>
+          <tr><td>5</td><td>名单类型锁定</td><td>打开新增弹窗</td><td>默认黑名单，下拉不能改。</td></tr>
+          <tr><td>6</td><td>工号必填 / 不存在 / 重复</td><td>空、NOTEXIST、已有工号</td><td>分别提示不能为空、不存在、已存在。</td></tr>
+          <tr><td>7</td><td>用户管理工号</td><td>用户列表、新增、查询</td><td>工号可展示、可检索、可保存。</td></tr>
+          <tr><td>8</td><td>带出姓名与停用拦截</td><td>正常工号 / 停用工号</td><td>姓名自动出现；停用用户进不去。</td></tr>
+          <tr><td>9</td><td>删除与导出</td><td>确认删除；按当前查询导出</td><td>物理删除；Excel 为当前结果。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="cases">
+      <h2 class="only-cloud">测试文档</h2>
+      <h2 class="only-local">输出的测试案例</h2>
+      <p class="section-lead only-cloud">
+        用原《考勤系统测试案例》模板，删掉旧报表内容，按列头重写。判定担当、判定结果列留空，给测试填写。
+        <a href="files/blacklist-test-cases.xlsx">下载完整 Excel</a>
+      </p>
+      <p class="section-lead only-local">
+        本地 Grok 按上面的测试点和原模板列头写出的案例。样式未改，判定列留空。
+        <a href="files/blacklist-test-cases.xlsx">下载完整 Excel</a>
+      </p>
+      <table class="cases">
+        <thead>
+          <tr>
+            <th>项号</th>
+            <th>模块</th>
+            <th>重要度</th>
+            <th>功能点</th>
+            <th>预期</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>黑名单管理</td><td class="level-high">高</td><td>页面默认加载</td><td>列只有工号、姓名、名单类型、删除，初始化 2 条。</td></tr>
+          <tr><td>2</td><td>黑名单管理</td><td class="level-high">高</td><td>工号检索</td><td>工号 E000012345 查出 1 条。</td></tr>
+          <tr><td>3</td><td>黑名单管理</td><td class="level-high">高</td><td>姓名检索</td><td>按昵称模糊命中，带出工号。</td></tr>
+          <tr><td>4</td><td>黑名单管理</td><td class="level-mid">中</td><td>重置筛选</td><td>条件清空，列表恢复全部。</td></tr>
+          <tr><td>5</td><td>黑名单管理</td><td class="level-high">高</td><td>名单类型锁定</td><td>弹窗默认黑名单，下拉禁用。</td></tr>
+          <tr><td>6</td><td>黑名单管理</td><td class="level-high">高</td><td>工号必填</td><td>提示工号不能为空。</td></tr>
+          <tr><td>7</td><td>黑名单管理</td><td class="level-high">高</td><td>工号不存在</td><td>提示工号不存在。</td></tr>
+          <tr><td>8</td><td>黑名单管理</td><td class="level-high">高</td><td>工号重复</td><td>提示工号已存在。</td></tr>
+          <tr><td>9</td><td>黑名单管理</td><td class="level-mid">中</td><td>取消不保存</td><td>弹窗关闭，列表不变。</td></tr>
+          <tr><td>10</td><td>用户管理</td><td class="level-high">高</td><td>列表展示并检索工号</td><td>可按工号查出用户。</td></tr>
+          <tr><td>11</td><td>用户管理</td><td class="level-high">高</td><td>新增用户填工号</td><td>保存后列表出现该工号。</td></tr>
+          <tr><td>12</td><td>黑名单管理</td><td class="level-high">高</td><td>按工号带出姓名</td><td>只填工号，姓名自动出现。</td></tr>
+          <tr><td>13</td><td>黑名单管理</td><td class="level-high">高</td><td>传入白名单仍为黑</td><td>保存后类型仍是黑名单。</td></tr>
+          <tr><td>14</td><td>黑名单管理</td><td class="level-high">高</td><td>停用用户拦截</td><td>提示该用户已停用。</td></tr>
+          <tr><td>15</td><td>黑名单管理</td><td class="level-high">高</td><td>删除黑名单</td><td>确认后物理删除。</td></tr>
+          <tr><td>16</td><td>黑名单管理</td><td class="level-mid">中</td><td>导出当前查询</td><td>下载的 Excel 为当前结果。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>交付了什么</h2>
+      <div class="deliver">
+        <article>
+          <h3>系统能力</h3>
+          <ul>
+            <li>Master → 黑名单管理</li>
+            <li>用户工号全链路</li>
+            <li>查询、新增、删除、导出</li>
+            <li>按钮级权限</li>
+          </ul>
+        </article>
+        <article>
+          <h3>数据与脚本</h3>
+          <ul>
+            <li>sys_user.employee_no</li>
+            <li>sys_blacklist 独立表</li>
+            <li>名单类型字典</li>
+            <li>已有库增量 SQL</li>
+          </ul>
+        </article>
+        <article class="only-cloud">
+          <h3>验收材料</h3>
+          <ul>
+            <li>本页操作录像与截图</li>
+            <li>16 条测试案例 Excel</li>
+            <li>前后端均已合入主干</li>
+          </ul>
+        </article>
+        <article class="only-local">
+          <h3>验收材料</h3>
+          <ul>
+            <li>测试点 9 组</li>
+            <li>输出 16 条测试案例 Excel</li>
+            <li>前后端均已合入主干</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <div>小峰管理系统 · 黑名单管理 · 给内部评审用的交付简报</div>
+    <div>要件 04-7-1 / 04-7-2 · 测试案例 16 条 · 2026-12</div>
+  </footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <img alt="放大预览" />
+  </div>
+  <script>
+    const modal = document.getElementById("modal");
+    const modalImg = modal.querySelector("img");
+    const closeModal = () => {
+      modal.classList.remove("open");
+    };
+    document.querySelectorAll(".shot img, figure.hero-shot img").forEach((img) => {
+      img.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const src = img.getAttribute("data-full") || img.currentSrc || img.src;
+        modalImg.src = src;
+        modalImg.alt = img.alt;
+        modal.classList.add("open");
+      });
+    });
+    modal.addEventListener("click", closeModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+    modal.addEventListener("transitionend", (e) => {
+      if (e.target === modal && !modal.classList.contains("open")) {
+        modalImg.removeAttribute("src");
+      }
+    });
+
+    const ripple = (e) => {
+      const el = e.currentTarget;
+      const mark = document.createElement("span");
+      mark.className = "ripple";
+      const box = el.getBoundingClientRect();
+      const size = Math.max(56, Math.min(box.width, box.height) * 1.8);
+      mark.style.width = mark.style.height = `${size}px`;
+      mark.style.left = `${e.clientX - box.left - size / 2}px`;
+      mark.style.top = `${e.clientY - box.top - size / 2}px`;
+      el.appendChild(mark);
+      mark.addEventListener("animationend", () => mark.remove());
+    };
+    document.querySelectorAll(".btn, .pager button").forEach((el) => {
+      el.addEventListener("pointerdown", ripple);
+    });
+
+    const pager = document.querySelector(".pager");
+    const setMode = (mode, scroll) => {
+      document.body.dataset.mode = mode;
+      pager.querySelectorAll("button").forEach((btn) => {
+        btn.setAttribute("aria-selected", btn.dataset.mode === mode ? "true" : "false");
+      });
+      const url = new URL(location.href);
+      url.searchParams.set("mode", mode);
+      if (mode === "local" && url.hash === "#result") url.hash = "#points";
+      history.replaceState(null, "", url);
+      if (scroll) document.getElementById("process").scrollIntoView({ behavior: "smooth" });
+    };
+    pager.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => setMode(btn.dataset.mode, true));
+    });
+    setMode(new URLSearchParams(location.search).get("mode") === "local" ? "local" : "cloud", false);
+  </script>
+</body>
+</html>
