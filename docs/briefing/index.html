@@ -62,7 +62,7 @@
         </div>
       </div>
       <figure class="hero-shot only-cloud">
-        <img src="images/list.png" alt="黑名单管理列表：工号、姓名、名单类型、删除" />
+        <img src="images/list.png" alt="黑名单管理列表：工号、姓名、名单类型、删除" data-full="images/list.png" />
         <figcaption>列表只保留要件要求的四列，操作只有删除。</figcaption>
       </figure>
       <aside class="hero-shot local-card only-local">
@@ -581,16 +581,42 @@
   <script>
     const modal = document.getElementById("modal");
     const modalImg = modal.querySelector("img");
-    document.querySelectorAll(".shot img, .hero-shot img").forEach((img) => {
-      img.addEventListener("click", () => {
-        modalImg.src = img.getAttribute("data-full") || img.src;
+    const closeModal = () => {
+      modal.classList.remove("open");
+    };
+    document.querySelectorAll(".shot img, figure.hero-shot img").forEach((img) => {
+      img.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const src = img.getAttribute("data-full") || img.currentSrc || img.src;
+        modalImg.src = src;
         modalImg.alt = img.alt;
         modal.classList.add("open");
       });
     });
-    modal.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", closeModal);
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") modal.classList.remove("open");
+      if (e.key === "Escape") closeModal();
+    });
+    modal.addEventListener("transitionend", (e) => {
+      if (e.target === modal && !modal.classList.contains("open")) {
+        modalImg.removeAttribute("src");
+      }
+    });
+
+    const ripple = (e) => {
+      const el = e.currentTarget;
+      const mark = document.createElement("span");
+      mark.className = "ripple";
+      const box = el.getBoundingClientRect();
+      const size = Math.max(56, Math.min(box.width, box.height) * 1.8);
+      mark.style.width = mark.style.height = `${size}px`;
+      mark.style.left = `${e.clientX - box.left - size / 2}px`;
+      mark.style.top = `${e.clientY - box.top - size / 2}px`;
+      el.appendChild(mark);
+      mark.addEventListener("animationend", () => mark.remove());
+    };
+    document.querySelectorAll(".btn, .pager button").forEach((el) => {
+      el.addEventListener("pointerdown", ripple);
     });
 
     const pager = document.querySelector(".pager");
