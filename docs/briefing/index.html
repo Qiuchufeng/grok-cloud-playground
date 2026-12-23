@@ -41,15 +41,15 @@
     <section class="hero" id="top">
       <div>
         <p class="kicker only-cloud">云端 Cloud Agent 闭环交付</p>
-        <p class="kicker only-local">本机 Grok 全自动闭环交付</p>
+        <p class="kicker only-local">本机 Grok 全自动开发 · 点测需给测试点</p>
         <h1>把要件变成可上线的黑名单管理</h1>
         <p class="lead only-cloud">
           依据《要件定义书》04-7，在远程沙箱里落地 Master 菜单、工号主数据和黑名单台账。
           规则先问清，代码对齐现有写法，云端浏览器把查询、新增、拦截、删除、导出走通。
         </p>
         <p class="lead only-local">
-          同一份要件，换成本机 Cursor + Grok。Grok 在你电脑上的仓库里先问清规则，再改代码、起服务、打开浏览器验证。
-          过程和云端同一条链，只是跑在本地，IDE 里每一步都能看见。
+          同一份要件，换成本机 Cursor + Grok。问清规则、改代码、起服务可以全自动。
+          自动点页面不是默认能力，需要把测试点交给 Grok；这份 16 条测试案例就够。
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="#result">看 50 秒操作录像</a>
@@ -299,20 +299,24 @@
 
       <div class="only-local">
         <h2>本地 Grok 怎么做出来的</h2>
-        <p class="section-lead">同一条链，换到本机 Cursor。Grok 当 Agent 全自动改仓库，工程师盯着 IDE 和浏览器看它做。</p>
+        <p class="section-lead">改代码、起服务这条链本地能全自动。自动点页面不是默认能力：本机没有云端那套浏览器机器人。要把点测也自动化，需要把测试点交给 Grok。</p>
         <div class="deliver env">
           <article>
             <h3>跑在哪</h3>
             <p>工程师电脑上的 Cursor + Grok。打开 grok-cloud-playground 和 grok-vue-playground。</p>
           </article>
           <article>
-            <h3>环境谁起</h3>
-            <p>Grok 在本机起 MySQL、spring-boot:run、npm run dev。缺 JDK、缺依赖它自己补。</p>
+            <h3>默认能自动什么</h3>
+            <p>读要件、提问、改 Java/Vue/SQL、起 MySQL 和前后端、跑编译和接口。这些不用另给测试点。</p>
           </article>
           <article>
-            <h3>怎么验收</h3>
-            <p>打开本机 localhost 登录后台，走同一条查询、新增、拦截、删除、导出。改动在编辑器里实时可见。</p>
+            <h3>点页面要另给测试点</h3>
+            <p>本机不会自己点查询、新增、删除。把 16 条测试案例丢进去，并明确说按条执行，Grok 才会按点测去点或写成可跑脚本。</p>
           </article>
+        </div>
+        <div class="panel note">
+          <h3>和云端的差别</h3>
+          <p>云端沙箱自带浏览器自动化，按要件和澄清就能点、截图、录像，测试文档可以事后根据实测生成。本地要同等点测，需要你提供测试点：功能点、输入、预期结果。这份《黑名单管理测试案例》16 条就够用，不必再另写一套。</p>
         </div>
         <div class="steps six">
           <article class="step">
@@ -323,27 +327,27 @@
           <article class="step">
             <div class="n">02</div>
             <h3>两轮澄清</h3>
-            <p>还是那 11 个点。本机 Grok 同样停下来问，你拍板后才动代码，避免本地先写错再推翻。</p>
+            <p>还是那 11 个点。本机 Grok 同样停下来问，你拍板后才动代码。</p>
           </article>
           <article class="step">
             <div class="n">03</div>
             <h3>本机按现有风格改</h3>
-            <p>同一套 Controller / Service / Mapper 和 Vue 页。diff 就在 Cursor 里，可以随时打断、改口。</p>
+            <p>同一套 Controller / Service / Mapper 和 Vue 页。diff 在 Cursor 里，可以随时打断。</p>
           </article>
           <article class="step">
             <div class="n">04</div>
             <h3>本机拉起系统</h3>
-            <p>本机 MySQL、后端 8080、前端 80/1024。端口占用、日志目录、依赖缺失，由 Grok 在终端里处理。</p>
+            <p>本机 MySQL、后端、前端。端口占用、依赖缺失由 Grok 在终端处理。到这一步还不点页面。</p>
           </article>
           <article class="step">
             <div class="n">05</div>
-            <h3>本机浏览器实测</h3>
-            <p>Grok 驱动本机浏览器走查询、锁定下拉、工号校验、删除和导出。人可以并排看代码和页面。</p>
+            <h3>按测试点点测</h3>
+            <p>把 16 条案例交给 Grok，并说「按项号自动点、对照预期」。没有测试点时，通常只停在编译和接口，页面要人自己点。</p>
           </article>
           <article class="step">
             <div class="n">06</div>
             <h3>本机提交</h3>
-            <p>git commit / push 出 PR。测试案例仍按原模板 16 条，便于测试接手。</p>
+            <p>git commit / push 出 PR。测试案例既是验收清单，也是本地自动点测的输入。</p>
           </article>
         </div>
       </div>
@@ -390,7 +394,7 @@
     <section id="result">
       <h2>实测成果</h2>
       <p class="section-lead only-cloud">下面是云端环境里用管理员账号跑通的真实界面。录像约 50 秒，覆盖列表、查询、新增锁定、校验、用户工号和删除。</p>
-      <p class="section-lead only-local">功能是同一套页面。下面录像在云端环境录制，本地 Grok 走的是 localhost 上的同一条路径：列表、查询、锁定、校验、删除。</p>
+      <p class="section-lead only-local">下面录像是云端浏览器自动点出来的。本地要同等点测，把同一份 16 条测试案例交给 Grok，并明确说按条执行。</p>
       <div class="video-box">
         <video controls preload="metadata" poster="images/list.png">
           <source src="media/demo.mp4" type="video/mp4" />
