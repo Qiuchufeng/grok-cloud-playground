@@ -11,8 +11,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body data-mode="cloud">
   <a class="skip" href="#main">跳到正文</a>
+  <div class="stick">
   <header class="topbar">
     <a class="brand" href="#top">
       <small>ESL · Master</small>
@@ -28,15 +29,27 @@
       <a href="#cases">测试</a>
     </nav>
   </header>
+  <div class="pager-wrap">
+    <div class="pager wrap" role="tablist" aria-label="切换开发过程">
+      <button type="button" role="tab" data-mode="cloud" aria-selected="true">云端全自动</button>
+      <button type="button" role="tab" data-mode="local" aria-selected="false">本地 Grok 全自动</button>
+    </div>
+  </div>
+  </div>
 
   <main id="main" class="wrap">
     <section class="hero" id="top">
       <div>
-        <p class="kicker">Cloud Agent 闭环交付</p>
+        <p class="kicker only-cloud">云端 Cloud Agent 闭环交付</p>
+        <p class="kicker only-local">本机 Grok 全自动闭环交付</p>
         <h1>把要件变成可上线的黑名单管理</h1>
-        <p class="lead">
-          依据《要件定义书》04-7，在现有小峰前后端框架上落地 Master 菜单、工号主数据和黑名单台账。
-          规则先问清，代码对齐现有写法，再用浏览器把查询、新增、拦截、删除、导出走通。
+        <p class="lead only-cloud">
+          依据《要件定义书》04-7，在远程沙箱里落地 Master 菜单、工号主数据和黑名单台账。
+          规则先问清，代码对齐现有写法，云端浏览器把查询、新增、拦截、删除、导出走通。
+        </p>
+        <p class="lead only-local">
+          同一份要件，换成本机 Cursor + Grok。Grok 在你电脑上的仓库里先问清规则，再改代码、起服务、打开浏览器验证。
+          过程和云端同一条链，只是跑在本地，IDE 里每一步都能看见。
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="#result">看 50 秒操作录像</a>
@@ -233,34 +246,106 @@
     </section>
 
     <section id="process">
-      <h2>怎么做出来的</h2>
-      <p class="section-lead">云端开发不是直接写代码。先把要件里含糊的点问清，再按岗位管理那套拆层，最后用真实页面证明。</p>
-      <div class="steps">
-        <article class="step">
-          <div class="n">01</div>
-          <h3>读要件</h3>
-          <p>拆 04-7-1 列表、04-7-2 新增，对齐字段、按钮和列表列。</p>
-        </article>
-        <article class="step">
-          <div class="n">02</div>
-          <h3>问清规则</h3>
-          <p>两轮共 11 个点，你确认名单类型、工号、菜单、删除和拦截规则后才写代码。</p>
-        </article>
-        <article class="step">
-          <div class="n">03</div>
-          <h3>按现有风格落地</h3>
-          <p>Controller / Service / Mapper、权限按钮、字典、导入导出，写法对齐用户管理和岗位管理。</p>
-        </article>
-        <article class="step">
-          <div class="n">04</div>
-          <h3>浏览器实测</h3>
-          <p>登录后走查询、校验失败、新增李四、删除、导出，截图和录像留证。</p>
-        </article>
-        <article class="step">
-          <div class="n">05</div>
-          <h3>测试文档</h3>
-          <p>按原测试案例模板列头重写 16 条，样式不动，便于测试接手。</p>
-        </article>
+      <div class="only-cloud">
+        <h2>云端怎么做出来的</h2>
+        <p class="section-lead">Cloud Agent 在远程沙箱里全自动跑完。人只拍板规则，不配环境、不手工点页面。</p>
+        <div class="deliver env">
+          <article>
+            <h3>跑在哪</h3>
+            <p>远程 Linux 沙箱，预装 JDK、Maven、Node。不占用本机端口和数据库。</p>
+          </article>
+          <article>
+            <h3>环境谁起</h3>
+            <p>Agent 自己起 MySQL、补日志目录、解登录验证码，环境坏了它自己修。</p>
+          </article>
+          <article>
+            <h3>怎么验收</h3>
+            <p>云端浏览器自动登录、点击、截图、录像。同事打开 Agent 链接就能看过程。</p>
+          </article>
+        </div>
+        <div class="steps six">
+          <article class="step">
+            <div class="n">01</div>
+            <h3>远程拉仓</h3>
+            <p>沙箱拉齐前后端仓库，拆 04-7-1 列表和 04-7-2 新增画面。</p>
+          </article>
+          <article class="step">
+            <div class="n">02</div>
+            <h3>两轮澄清</h3>
+            <p>11 个点全部确认后再写。名单类型、工号、菜单、删除、停用拦截。</p>
+          </article>
+          <article class="step">
+            <div class="n">03</div>
+            <h3>按现有风格改</h3>
+            <p>Controller / Service / Mapper、Vue 页面、权限按钮、增量 SQL，对齐岗位和用户管理。</p>
+          </article>
+          <article class="step">
+            <div class="n">04</div>
+            <h3>沙箱自起系统</h3>
+            <p>起 MySQL、后端、前端。缺目录、缺依赖、验证码过不去，都在远程处理。</p>
+          </article>
+          <article class="step">
+            <div class="n">05</div>
+            <h3>云端浏览器实测</h3>
+            <p>自动走查询、校验失败、新增李四、删除、导出，截图和录像留证。</p>
+          </article>
+          <article class="step">
+            <div class="n">06</div>
+            <h3>测试文档</h3>
+            <p>按原测试模板重写 16 条，并生成给领导看的介绍站。</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="only-local">
+        <h2>本地 Grok 怎么做出来的</h2>
+        <p class="section-lead">同一条链，换到本机 Cursor。Grok 当 Agent 全自动改仓库，工程师盯着 IDE 和浏览器看它做。</p>
+        <div class="deliver env">
+          <article>
+            <h3>跑在哪</h3>
+            <p>工程师电脑上的 Cursor + Grok。打开 grok-cloud-playground 和 grok-vue-playground。</p>
+          </article>
+          <article>
+            <h3>环境谁起</h3>
+            <p>Grok 在本机起 MySQL、spring-boot:run、npm run dev。缺 JDK、缺依赖它自己补。</p>
+          </article>
+          <article>
+            <h3>怎么验收</h3>
+            <p>打开本机 localhost 登录后台，走同一条查询、新增、拦截、删除、导出。改动在编辑器里实时可见。</p>
+          </article>
+        </div>
+        <div class="steps six">
+          <article class="step">
+            <div class="n">01</div>
+            <h3>本机丢入要件</h3>
+            <p>Cursor 打开两个仓库，把 04-7 Excel 丢进对话。Grok 先读画面和字段表，不直接改文件。</p>
+          </article>
+          <article class="step">
+            <div class="n">02</div>
+            <h3>两轮澄清</h3>
+            <p>还是那 11 个点。本机 Grok 同样停下来问，你拍板后才动代码，避免本地先写错再推翻。</p>
+          </article>
+          <article class="step">
+            <div class="n">03</div>
+            <h3>本机按现有风格改</h3>
+            <p>同一套 Controller / Service / Mapper 和 Vue 页。diff 就在 Cursor 里，可以随时打断、改口。</p>
+          </article>
+          <article class="step">
+            <div class="n">04</div>
+            <h3>本机拉起系统</h3>
+            <p>本机 MySQL、后端 8080、前端 80/1024。端口占用、日志目录、依赖缺失，由 Grok 在终端里处理。</p>
+          </article>
+          <article class="step">
+            <div class="n">05</div>
+            <h3>本机浏览器实测</h3>
+            <p>Grok 驱动本机浏览器走查询、锁定下拉、工号校验、删除和导出。人可以并排看代码和页面。</p>
+          </article>
+          <article class="step">
+            <div class="n">06</div>
+            <h3>本机提交</h3>
+            <p>git commit / push 出 PR。测试案例仍按原模板 16 条，便于测试接手。</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -304,7 +389,8 @@
 
     <section id="result">
       <h2>实测成果</h2>
-      <p class="section-lead">下面是云端环境里用管理员账号跑通的真实界面。录像约 50 秒，覆盖列表、查询、新增锁定、校验、用户工号和删除。</p>
+      <p class="section-lead only-cloud">下面是云端环境里用管理员账号跑通的真实界面。录像约 50 秒，覆盖列表、查询、新增锁定、校验、用户工号和删除。</p>
+      <p class="section-lead only-local">功能是同一套页面。下面录像在云端环境录制，本地 Grok 走的是 localhost 上的同一条路径：列表、查询、锁定、校验、删除。</p>
       <div class="video-box">
         <video controls preload="metadata" poster="images/list.png">
           <source src="media/demo.mp4" type="video/mp4" />
@@ -423,6 +509,22 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") modal.classList.remove("open");
     });
+
+    const pager = document.querySelector(".pager");
+    const setMode = (mode, scroll) => {
+      document.body.dataset.mode = mode;
+      pager.querySelectorAll("button").forEach((btn) => {
+        btn.setAttribute("aria-selected", btn.dataset.mode === mode ? "true" : "false");
+      });
+      const url = new URL(location.href);
+      url.searchParams.set("mode", mode);
+      history.replaceState(null, "", url);
+      if (scroll) document.getElementById("process").scrollIntoView({ behavior: "smooth" });
+    };
+    pager.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => setMode(btn.dataset.mode, true));
+    });
+    setMode(new URLSearchParams(location.search).get("mode") === "local" ? "local" : "cloud", false);
   </script>
 </body>
 </html>
