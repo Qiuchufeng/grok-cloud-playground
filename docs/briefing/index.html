@@ -20,6 +20,7 @@
     </a>
     <nav class="nav">
       <a href="#need">需求</a>
+      <a href="#spec">要件画面</a>
       <a href="#clarify">澄清</a>
       <a href="#process">过程</a>
       <a href="#tech">亮点</a>
@@ -79,6 +80,99 @@
           </ul>
         </article>
       </div>
+    </section>
+
+    <section id="spec">
+      <h2>要件定义画面</h2>
+      <p class="section-lead">
+        按《要件定义书》04-7-1、04-7-2 的【画面及功能】还原。左侧菜单、查询区、列表列和新增弹窗都按原表来。
+        <a href="files/requirement-04-7.xlsx">下载原要件 Excel</a>
+      </p>
+
+      <p class="round-label">04-7-1 · 黑名单管理列表</p>
+      <div class="spec-meta">ESL员工自助申请平台项目PC端 · 模块 Master · 画面 黑名单管理列表</div>
+      <div class="wire">
+        <div class="wire-top">
+          <span>ESL员工自助申请平台</span>
+          <span>Master</span>
+        </div>
+        <div class="wire-body">
+          <aside class="wire-nav">
+            <div>首页</div>
+            <div>系统管理</div>
+            <div class="sub">用户组管理</div>
+            <div class="sub">用户管理</div>
+            <div class="sub">操作日志</div>
+            <div>员工考勤管理</div>
+            <div>报表查看</div>
+            <div>Master</div>
+            <div class="sub on">黑名单管理</div>
+            <div class="sub">操作员继承</div>
+            <div>考勤申请</div>
+          </aside>
+          <div class="wire-main">
+            <div class="wire-tab">● 黑名单管理 ×</div>
+            <h3>黑名单管理列表</h3>
+            <div class="wire-search">
+              <label>工号 <input placeholder="" disabled /></label>
+              <label>姓名 <input placeholder="" disabled /></label>
+              <button type="button" class="w-btn">查询</button>
+              <button type="button" class="w-btn ghost">重置</button>
+            </div>
+            <div class="wire-actions">
+              <button type="button" class="w-btn">新增</button>
+              <button type="button" class="w-btn ghost">导出</button>
+            </div>
+            <table class="wire-table">
+              <thead>
+                <tr><th>工号</th><th>姓名</th><th>名单类型</th><th>操作</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>E000012345</td><td>张三</td><td>黑名单</td><td class="link">删除</td></tr>
+                <tr><td>E000012346</td><td>李四</td><td>黑名单</td><td class="link">删除</td></tr>
+                <tr><td>E000012347</td><td>王五</td><td>黑名单</td><td class="link">删除</td></tr>
+                <tr><td>E000012348</td><td>赵六</td><td>黑名单</td><td class="link">删除</td></tr>
+              </tbody>
+            </table>
+            <div class="wire-page">共 88 条</div>
+          </div>
+        </div>
+      </div>
+      <p class="wire-note">列是工号、姓名、名单类型、操作。操作只保留删除，不显示编号、状态、修改。</p>
+
+      <p class="round-label">04-7-2 · 黑名单新增</p>
+      <div class="spec-meta">ESL员工自助申请平台项目PC端 · 模块 Master · 画面 黑名单新增</div>
+      <div class="wire">
+        <div class="wire-top">
+          <span>ESL员工自助申请平台</span>
+          <span>Master</span>
+        </div>
+        <div class="wire-body">
+          <aside class="wire-nav">
+            <div>首页</div>
+            <div>系统管理</div>
+            <div>员工考勤管理</div>
+            <div>报表查看</div>
+            <div>Master</div>
+            <div class="sub on">黑名单管理</div>
+            <div>考勤申请</div>
+          </aside>
+          <div class="wire-main dim">
+            <div class="wire-tab">● 黑名单管理 ×</div>
+            <h3>黑名单新增</h3>
+            <div class="wire-dialog">
+              <header>添加黑白名单(特殊人员) <span>×</span></header>
+              <div class="dlg-row"><span>工号</span><input value="请输入工号" disabled /></div>
+              <div class="dlg-row"><span>名单类型</span><input value="黑名单" disabled /></div>
+              <div class="dlg-actions">
+                <button type="button" class="w-btn">确定</button>
+                <button type="button" class="w-btn ghost">取消</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="wire-note">工号必填，占位「请输入工号」。画面里名单类型显示为黑名单。确定保存，取消或右上角关闭不保存。</p>
     </section>
 
     <section id="clarify">
