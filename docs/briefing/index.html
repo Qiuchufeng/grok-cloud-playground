@@ -20,6 +20,7 @@
       <strong>黑名单管理交付简报</strong>
     </a>
     <nav class="nav">
+      <a href="#origin">来源</a>
       <a href="#need">需求</a>
       <a href="#spec">要件画面</a>
       <a href="#clarify">澄清</a>
@@ -44,11 +45,11 @@
         <p class="kicker only-local">本机 Grok 全自动开发</p>
         <h1>把要件变成可上线的黑名单管理</h1>
         <p class="lead only-cloud">
-          依据《要件定义书》04-7，在远程沙箱里落地 Master 菜单、工号主数据和黑名单台账。
-          规则先问清，代码对齐现有写法，云端浏览器把查询、新增、拦截、删除、导出走通。
+          先用腾讯元宝 AI 录音笔记下讨论，再按原要件风格写成 04-7，然后才交给云端 Grok 自动开发。
+          远程沙箱落地 Master 菜单、工号和黑名单，浏览器把查询、新增、拦截、删除、导出走通。
         </p>
         <p class="lead only-local">
-          同一份要件，换成本机 Cursor + Grok。问清规则、改代码、起服务可以全自动。
+          同一条前置链：元宝会议纪要 → 按原风格补要件 → 本机 Cursor + Grok 改代码、起服务。
           本机没有自动点页面的录像。验收材料是测试点和输出的 16 条测试案例。
         </p>
         <div class="actions only-cloud">
@@ -78,9 +79,35 @@
       <div class="stat"><b>已合入</b><span>主干可直接演示</span></div>
     </div>
 
+    <section id="origin">
+      <h2>Grok 开发之前</h2>
+      <p class="section-lead">黑名单不是直接丢给 Grok 开写的。先开会对齐，用腾讯元宝的 AI 录音笔生成会议记录，再拿这份记录去改要件定义、按原有风格增补功能画面，要件齐了才进入自动开发。</p>
+      <div class="origin-flow">
+        <article>
+          <span>01</span>
+          <h3>腾讯元宝开会</h3>
+          <p>AI 录音笔转写并生成会议纪要，把工号主数据、名单类型锁定、独立建表这些口径先记下来。</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>按原风格补要件</h3>
+          <p>用会议记录改《要件定义书》，模仿原有 画面及功能 的写法，增补 04-7-1 列表和 04-7-2 新增。</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>再交给 Grok</h3>
+          <p>要件齐了之后，才把 04-7 丢给云端或本地 Grok 做自动开发、澄清和验收。</p>
+        </article>
+      </div>
+      <figure class="shot meeting">
+        <img src="images/yuanbao-meeting.png" alt="腾讯元宝 AI 录音笔生成的黑名单管理功能开发会议记录" data-full="images/yuanbao-meeting.png" />
+        <figcaption>腾讯元宝 AI 录音笔 · 黑名单管理功能开发讨论 · AI 会议记录</figcaption>
+      </figure>
+    </section>
+
     <section id="need">
       <h2>需求抓什么</h2>
-      <p class="section-lead">来源是 ESL 员工自助申请平台 PC 端要件，不是另起一套系统。画面在 Master 下，和现有用户、权限、字典一套走。</p>
+      <p class="section-lead">来源是 ESL 员工自助申请平台 PC 端要件，不是另起一套系统。画面在 Master 下，和现有用户、权限、字典一套走。这一节是会议纪要落进要件之后的范围。</p>
       <div class="req-grid">
         <article class="panel">
           <h3>画面范围</h3>
@@ -107,8 +134,8 @@
     <section id="spec">
       <h2>要件定义画面</h2>
       <p class="section-lead">
-        按《要件定义书》04-7-1、04-7-2 的【画面及功能】还原。左侧菜单、查询区、列表列和新增弹窗都按原表来。
-        <a href="files/requirement-04-7.xlsx">下载原要件 Excel</a>
+        根据上面的元宝会议记录，模仿原有要件定义书的风格增补出来。04-7-1 列表、04-7-2 新增，左侧菜单、查询区和弹窗都按原表写法。
+        <a href="files/requirement-04-7.xlsx">下载要件 Excel</a>
       </p>
 
       <p class="round-label">04-7-1 · 黑名单管理列表</p>
@@ -199,7 +226,7 @@
 
     <section id="clarify">
       <h2>澄清过程</h2>
-      <p class="section-lead">要件只画了画面，没写死数据怎么存、菜单挂哪、删不删库。开工前分两轮问清，你拍板后才写代码。第一轮之后你补充了用户管理也要带工号，于是继续问完第二轮。</p>
+      <p class="section-lead">会议纪要和要件已经把画面画出来了，但还没写死数据怎么存、菜单挂哪、删不删库。Grok 开工前分两轮问清，你拍板后才写代码。第一轮之后你补充了用户管理也要带工号，于是继续问完第二轮。</p>
 
       <p class="round-label">第一轮 · 名单怎么存、菜单位置、删法</p>
       <ol class="qa">
@@ -257,7 +284,7 @@
     <section id="process">
       <div class="only-cloud">
         <h2>云端怎么做出来的</h2>
-        <p class="section-lead">Cloud Agent 在远程沙箱里全自动跑完。人只拍板规则，不配环境、不手工点页面。</p>
+        <p class="section-lead">要件已经由元宝会议记录按原风格写好。Cloud Agent 从读 04-7 开始，在远程沙箱里全自动跑完。人只拍板规则，不配环境、不手工点页面。</p>
         <div class="deliver env">
           <article>
             <h3>跑在哪</h3>
@@ -276,7 +303,7 @@
           <article class="step">
             <div class="n">01</div>
             <h3>远程拉仓</h3>
-            <p>沙箱拉齐前后端仓库，拆 04-7-1 列表和 04-7-2 新增画面。</p>
+            <p>沙箱拉齐前后端仓库，读已经增补好的 04-7-1 列表和 04-7-2 新增。</p>
           </article>
           <article class="step">
             <div class="n">02</div>
@@ -308,7 +335,7 @@
 
       <div class="only-local">
         <h2>本地 Grok 怎么做出来的</h2>
-        <p class="section-lead">改代码、起服务可以全自动。本机没有自动点击的视频和页面，所以不展示那部分。验收看测试点和输出的测试案例。</p>
+        <p class="section-lead">要件已经由元宝会议记录按原风格写好。本机 Grok 从读 04-7 开始改代码、起服务。没有自动点击的视频和页面，验收看测试点和输出的测试案例。</p>
         <div class="deliver env">
           <article>
             <h3>跑在哪</h3>
@@ -327,7 +354,7 @@
           <article class="step">
             <div class="n">01</div>
             <h3>本机丢入要件</h3>
-            <p>Cursor 打开两个仓库，把 04-7 Excel 丢进对话。Grok 先读画面和字段表。</p>
+            <p>Cursor 打开两个仓库，把已经增补好的 04-7 Excel 丢进对话。Grok 先读画面和字段表。</p>
           </article>
           <article class="step">
             <div class="n">02</div>
